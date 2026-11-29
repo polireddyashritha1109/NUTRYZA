@@ -290,11 +290,12 @@ jobs:
           done
           curl --fail --silent http://127.0.0.1:4173 > /dev/null
           mkdir -p artifacts/qa/devsecops/zap-work
+          cp scripts/zap-baseline.conf artifacts/qa/devsecops/zap-work/rules.conf
           sudo chown 1000:1000 artifacts/qa/devsecops/zap-work
           docker run --rm --network host \
             -v "$GITHUB_WORKSPACE/artifacts/qa/devsecops/zap-work:/zap/wrk:rw" \
             ghcr.io/zaproxy/zaproxy:stable \
-            zap-baseline.py -t http://127.0.0.1:4173 -m 3 -J zap.json || zap_exit=$?
+            zap-baseline.py -t http://127.0.0.1:4173 -m 3 -c rules.conf -J zap.json || zap_exit=$?
           cp artifacts/qa/devsecops/zap-work/zap.json artifacts/qa/devsecops/zap.json
           case "${zap_exit:-0}" in
             0) ;;
