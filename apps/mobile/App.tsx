@@ -304,7 +304,7 @@ export default function App() {
     setAccountMessage("");
     try {
       const { error } = await authClient.auth.signOut();
-      setAccountMessage(error?.message ?? "Signed out. Your nutrition data remains in your Supabase account.");
+      setAccountMessage(error?.message ?? "Signed out.");
     } catch {
       setAccountMessage("Unable to sign out. Try again.");
     } finally {
@@ -344,7 +344,7 @@ export default function App() {
       </View>
       {!session ? <View style={styles.card}>
         <Text style={styles.sectionTitle}>Sign in to Nutryza</Text>
-        <Text style={styles.body}>A Supabase account is required. Profile, food log, favourites, and saved plans are stored in Supabase.</Text>
+        <Text style={styles.body}>Sign in to access your profile, food log, favourites, and saved plans.</Text>
         {authError ? <Text accessibilityRole="alert" style={styles.error}>{authError}</Text> : null}
       </View> : null}
       {userId && (syncOwnerId !== userId || sync.status !== "live") ? (
@@ -361,7 +361,7 @@ export default function App() {
           <View style={styles.hero}>
             <Text style={styles.heroEyebrow}>{new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</Text>
             <Text style={styles.heroTitle}>Make each meal count.</Text>
-            <Text style={styles.heroBody}>Track food and see your nutrition totals. Your personal data is stored in your Supabase account.</Text>
+            <Text style={styles.heroBody}>Track food and see your nutrition totals.</Text>
             <Action title="Browse foods" onPress={() => setTab("Foods")} />
           </View>
           {target ? (

@@ -99,7 +99,6 @@ function App() {
     <aside><div className="brand"><span aria-hidden="true">✳</span> Nutryza</div>
       <nav aria-label="Main navigation">{sections.map(item =>
         <button key={item} aria-current={section === item ? "page" : undefined} onClick={() => navigate(item)}>{item}</button>)}</nav>
-      <div className="offline"><span /> Supabase account</div>
     </aside>
     <main id="main"><header><p>YOUR NUTRITION WORKSPACE</p><h1>{section}</h1></header>
     <p role="status">Account data source: Supabase</p>
