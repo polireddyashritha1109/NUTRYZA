@@ -137,31 +137,20 @@ def authenticated_mobile_driver(mobile_driver):
 
     def dismiss_keyboard():
         try:
-            driver.execute_script("mobile: hideKeyboard")
-        except WebDriverException:
-            pass
-        try:
-            driver.hide_keyboard()
+            if driver.is_keyboard_shown():
+                driver.hide_keyboard()
         except WebDriverException:
             pass
 
     if not driver.find_elements(AppiumBy.ACCESSIBILITY_ID, "tab-foods"):
         email_input = WebDriverWait(driver, 60).until(EC.visibility_of_element_located((AppiumBy.ACCESSIBILITY_ID, "Email")))
-        email_input.click()
         email_input.clear()
         email_input.send_keys(email)
         password_input = driver.find_element(AppiumBy.ACCESSIBILITY_ID, "Password")
-        password_input.click()
         password_input.clear()
         password_input.send_keys(password)
-        dismiss_keyboard()
-        try:
-            driver.find_element(
-                AppiumBy.ANDROID_UIAUTOMATOR,
-                'new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().description("Sign in"))',
-            )
-        except WebDriverException:
-            pass
+        if not driver.find_elements(AppiumBy.ACCESSIBILITY_ID, "Sign in"):
+            dismiss_keyboard()
         driver.find_element(AppiumBy.ACCESSIBILITY_ID, "Sign in").click()
 
     deadline = time.monotonic() + 90

@@ -43,19 +43,25 @@ class NutryzaMobilePage:
 
     def hide_keyboard(self):
         try:
-            self.driver.execute_script("mobile: hideKeyboard")
+            if self.driver.is_keyboard_shown():
+                self.driver.hide_keyboard()
         except WebDriverException as exc:
             self.last_note = str(exc)
 
     def find_accessible(self, label, timeout=15):
-        if not self.driver.find_elements(AppiumBy.ACCESSIBILITY_ID, label):
-            try:
-                self.driver.find_element(
-                    AppiumBy.ANDROID_UIAUTOMATOR,
-                    f'new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().description("{label}"))',
-                )
-            except WebDriverException as exc:
-                self.last_note = str(exc)
+        try:
+            return WebDriverWait(self.driver, min(5, timeout)).until(
+                EC.presence_of_element_located((AppiumBy.ACCESSIBILITY_ID, label))
+            )
+        except WebDriverException as exc:
+            self.last_note = str(exc)
+        try:
+            self.driver.find_element(
+                AppiumBy.ANDROID_UIAUTOMATOR,
+                f'new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().description("{label}"))',
+            )
+        except WebDriverException as exc:
+            self.last_note = str(exc)
         return WebDriverWait(self.driver, timeout).until(
             EC.presence_of_element_located((AppiumBy.ACCESSIBILITY_ID, label))
         )
@@ -71,7 +77,6 @@ class NutryzaMobilePage:
         )
         search.clear()
         search.send_keys(food["name"])
-        self.hide_keyboard()
         self.find_accessible(f"food-result-{food['id']}", timeout=20).click()
 
     def food_details(self, food):

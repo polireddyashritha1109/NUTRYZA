@@ -433,6 +433,9 @@ export default function App() {
               style={styles.flex}
               data={results}
               keyExtractor={item => item.id}
+              initialNumToRender={15}
+              maxToRenderPerBatch={15}
+              windowSize={5}
               keyboardShouldPersistTaps="handled"
               renderItem={({ item }) => (
                 <Pressable testID={`food-result-${item.id}`} accessibilityLabel={`food-result-${item.id}`} style={styles.foodRow} onPress={() => { setSelected(item); setGrams("100"); }}>
