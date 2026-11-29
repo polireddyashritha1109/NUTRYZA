@@ -77,7 +77,20 @@ class NutryzaMobilePage:
         )
         search.clear()
         search.send_keys(food["name"])
-        self.find_accessible(f"food-result-{food['id']}", timeout=20).click()
+        self.hide_keyboard()
+        result = (AppiumBy.ACCESSIBILITY_ID, f"food-result-{food['id']}")
+        detail = (AppiumBy.ACCESSIBILITY_ID, f"food-detail-{food['id']}")
+        self.find_accessible(result[1], timeout=20)
+
+        def open_result(driver):
+            if driver.find_elements(*detail):
+                return True
+            rows = driver.find_elements(*result)
+            if rows and rows[0].is_displayed():
+                driver.execute_script("mobile: clickGesture", {"elementId": rows[0].id})
+            return False
+
+        WebDriverWait(self.driver, 15).until(open_result)
 
     def food_details(self, food):
         return WebDriverWait(self.driver, 20).until(EC.presence_of_element_located(

@@ -42,7 +42,7 @@ adb shell settings put secure autofill_service null || true
 adb shell settings put secure show_ime_with_hard_keyboard 0 || true
 adb shell ime disable com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME || true
 python -m pytest -vv tests/automation/test_appium_mobile.py \
-  --maxfail=1 --tb=short --timeout=120 \
+  --tb=short --timeout=120 \
   --junitxml=artifacts/qa/appium/junit.xml || {
     adb logcat -d -t 1000 ReactNativeJS:V AndroidRuntime:E *:S > artifacts/qa/appium/android-crash-log.txt
     exit 1
