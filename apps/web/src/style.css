@@ -1,0 +1,31 @@
+@import "tailwindcss";
+:root{font-family:Inter,system-ui,sans-serif;color:#183830;background:#f4f6ee;line-height:1.5}
+body{margin:0} button,input,select{font:inherit} button{cursor:pointer} button:disabled{opacity:.45;cursor:default}
+a{text-decoration:underline;color:#1e6552} .shell{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:100vh}
+aside{background:#163c32;color:#f0f7e6;padding:2rem 1.25rem;display:flex;flex-direction:column;gap:2.4rem}
+.brand{font-size:1.65rem;font-weight:750;letter-spacing:-.05em}.brand span{color:#d9ef95;margin-right:.35rem}
+nav{display:grid;gap:.35rem} nav button{text-align:left;color:#d5e7dc;background:transparent;border-radius:.65rem;padding:.7rem .9rem}
+nav button:hover,nav [aria-current]{background:#31564a;color:white}.offline{margin-top:auto;font-size:.83rem;color:#d0dfd3}
+.offline span{display:inline-block;background:#c7ed81;width:.5rem;height:.5rem;border-radius:100%;margin-right:.4rem}
+main{padding:2.6rem clamp(1rem,4.8vw,5rem);max-width:1410px;width:100%;margin:0 auto}
+header p{font-size:.68rem;font-weight:750;letter-spacing:.15em;color:#456659;margin:0 0 .4rem}
+h1,h2,h3{line-height:1.15;font-weight:730;letter-spacing:-.035em}
+h1{font-size:clamp(2rem,4vw,3.2rem);margin:0 0 1.4rem}h2{font-size:1.28rem;margin:0 0 .6rem}h3{font-size:1.05rem}
+p{margin:.5rem 0}small{color:#4c6259} .hero{position:relative;overflow:hidden;padding:2rem 2.3rem;background:#dcebc7;border-radius:1.1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.hero h2{font-size:clamp(1.6rem,4vw,3rem)}.hero span{font-size:clamp(3rem,12vw,9rem);color:#477b58;line-height:1}
+main button{border:0;border-radius:.55rem;background:#23634e;color:white;padding:.56rem .9rem;font-weight:600}
+main button:hover:not(:disabled){background:#174935}.hero button{margin-top:.65rem}main button.secondary{background:#edf3ea;color:#234c3d}
+article{padding:1.25rem;background:#fff;border:1px solid #e0e8db;border-radius:1rem;margin:1rem 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.8rem;margin:1rem 0}
+.cards article{margin:0}.cards strong{font-size:1.65rem}.cards p{font-size:.8rem}.cards progress{width:100%;accent-color:#2a7455}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:1rem}.toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:.8rem}
+label{display:grid;gap:.3rem;font-size:.9rem;color:#294d40}input,select{min-width:0;max-width:100%;padding:.45rem .6rem;border:1px solid #b8cbbb;border-radius:.4rem;background:#fbfcf9;color:#173c32}
+fieldset{margin:1rem 0;border:1px solid #dce9dc;padding:.7rem;border-radius:.5rem}legend{padding:0 .3rem}.check{display:inline-flex;align-items:center;gap:.4rem;margin:.4rem .65rem .4rem 0}
+.food-list{margin:0 0 1rem;padding:0;list-style:none}.food-list li,.log-row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid #e2ebe0}
+main button.food-link{background:transparent;color:#214c3d;text-align:left;padding:.4rem 0}main button.food-link:hover:not(:disabled){background:#f0f5eb}.food-link small{display:block;font-weight:400}
+.nutrients{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}.nutrients div{background:#f3f6ee;border-radius:.45rem;padding:.5rem}.nutrients dt{font-size:.8rem}.nutrients dd{margin:0;font-weight:640}
+details{border-top:1px solid #e0e9dc;margin-top:.7rem;padding-top:.6rem}summary{cursor:pointer;font-weight:650}.meal{margin:.8rem 0;padding:.7rem;background:#f7faf3;border-radius:.5rem}.meal ul{padding-left:1rem}
+.log-row input{width:6rem}table{border-collapse:collapse;width:100%;margin-top:1rem}th,td{text-align:left;padding:.55rem;border-bottom:1px solid #e2ebe0}
+:focus-visible{outline:3px solid #a27000;outline-offset:3px}
+@media(max-width:720px){.shell{grid-template-columns:1fr}aside{padding:.8rem;gap:.65rem}nav{display:flex;overflow-x:auto}nav button{white-space:nowrap}.offline{display:none}main{padding:1.2rem}.hero{padding:1.1rem}.log-row{flex-wrap:wrap}}
+
