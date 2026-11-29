@@ -1,0 +1,47 @@
+name: Nutryza QA Launcher
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Dispatch independent QA workflows in parallel
+        uses: actions/github-script@v7.0.1
+        with:
+          script: |
+            const workflows = [
+              "selenium-tests.yml",
+              "appium-tests.yml",
+              "devsecops.yml",
+              "performance-tests.yml",
+            ];
+            const ref = context.ref.replace(/^refs\/heads\//, "");
+            const results = await Promise.allSettled(workflows.map(workflow_id =>
+              github.rest.actions.createWorkflowDispatch({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                workflow_id,
+                ref,
+              })
+            ));
+            const failed = results
+              .map((result, index) => ({ result, workflow: workflows[index] }))
+              .filter(item => item.result.status === "rejected");
+            core.summary
+              .addHeading("Independent Nutryza QA runs dispatched")
+              .addRaw(`Each workflow runs independently on \`${ref}\`. No combined report is created.\n\n`)
+              .addList(workflows.map(workflow =>
+                `[${workflow}](https://github.com/${context.repo.owner}/${context.repo.repo}/actions/workflows/${workflow})`
+              ))
+              .write();
+            if (failed.length) {
+              for (const item of failed) core.error(`${item.workflow}: dispatch request failed.`);
+              core.setFailed(`${failed.length} workflow dispatch request(s) failed.`);
+            }

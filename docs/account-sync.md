@@ -1,26 +1,27 @@
-# Account and cross-device sync
+# Supabase accounts and data
 
-The web and Expo clients use the same Supabase project. Authenticated profile and food-log changes are written locally first, uploaded while connected, and broadcast to the other signed-in clients through Supabase Realtime. Offline changes remain on-device and reconcile when connectivity returns. The server uses per-entry updates and timestamps; removed log entries are tombstoned so they stay removed on other devices.
+Nutryza requires a Supabase account to use personal features. Profile data, food logs, favourites, and saved meal plans are read from and written to the signed-in user's Supabase account. The application keeps these values in memory while it is open; it does not persist nutrition data in browser storage, AsyncStorage, or a local database. The food catalogue remains bundled with the app.
 
-Realtime minimizes delay while clients are connected; no networked system can guarantee zero latency or delivery during an outage. The clients show sync state and retry failed synchronization.
+The Supabase SDK may persist authentication tokens on the device so a user remains signed in. Those tokens are not nutrition or profile data. The web and mobile apps must be configured with the project URL and **publishable** key:
 
-## Configure Supabase
+- Web: `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `apps/web/.env.local`.
+- Mobile: `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `apps/mobile/.env`.
 
-1. Apply `supabase/migrations/20261127010000_account_sync.sql` to the project before enabling account sync. It creates the profile and food-entry tables, owner-scoped RLS policies, and Realtime publication entries.
-2. Set the project URL and **publishable** key in `apps/web/.env.local` using `apps/web/.env.example`, and in `apps/mobile/.env` using `apps/mobile/.env.example`.
-3. Configure Supabase Auth email redirects for the web origin and `nutryza://auth/callback`. Restart both dev servers after environment changes.
-4. Never put a Supabase `service_role` key in either client. Client access is constrained by authenticated-user RLS.
+Apply the migrations in order before using personal features:
 
-On the first sign-in, existing local data is merged into the account. Later log entries merge by ID and use the latest update timestamp; the cloud profile is authoritative unless the device has a newer pending local profile edit. A device records which account owns its local cache and will not upload one account's cache into another account. Switching users first hides the previous account's local data while the new account is loaded.
+1. `supabase/migrations/20261127010000_account_sync.sql` creates the profile and food-entry tables, owner-scoped row-level security (RLS), and Realtime publication entries.
+2. `supabase/migrations/20261129010000_user_preferences.sql` creates the owner-scoped preferences table for favourites and saved plans.
 
-Nutrition profile and food-log data are synced. Catalogue data remains bundled and offline. Unsigned users continue to use local storage.
+Configure Supabase Auth email redirects for the web origin and `nutryza://auth/callback`. Restart both dev servers after environment changes. Never put a Supabase `service_role` or secret key in either client. Client access uses the publishable key and authenticated-user RLS.
+
+No existing local nutrition data is imported. After sign-in, the app waits for the account's Supabase data to load successfully before showing personal features. If the cloud connection or migration is unavailable, the app reports the error and does not fall back to storing personal data locally. Changes are synchronized through Supabase Realtime while clients are connected.
 
 ## Validation
 
-- `npm test` and `npm run typecheck` cover deterministic nutrition logic, entry merge behavior, tombstones, and local-cache account isolation.
-- `supabase test db` runs the RLS and Realtime publication checks in `supabase/tests/nutryza_rls.sql`.
-- `k6 run tests/load/account-sync.k6.js` exercises authenticated, read-only profile and entry endpoints. It requires a dedicated test account and caps the run at 50 virtual users. Remote runs require explicit `K6_ALLOW_REMOTE=true`.
+- `npm test`, `npm run typecheck`, and `npm run build` validate app logic and compilation.
+- `supabase test db` runs the RLS and Realtime publication checks in `supabase/tests/nutryza_rls.sql`; it requires the Supabase CLI and a Docker-backed local Supabase stack.
+- `k6 run tests/load/account-sync.k6.js` exercises authenticated, read-only profile, food-entry, and preferences endpoints. It requires a dedicated test account. Remote runs are blocked unless explicitly authorized with `K6_ALLOW_REMOTE=true`; the GitHub workflow uses a disposable local Supabase stack.
+- `python -m pytest tests/automation/test_selenium_web.py` runs browser checks after setting the local Supabase URL, publishable key, and dedicated test-account credentials.
+- `python -m pytest tests/automation/test_appium_mobile.py` runs Android checks when an emulator, Appium server, APK, and dedicated test-account credentials are available.
 
-- `npm run test:selenium` runs 300 distinct food-catalogue search, detail, and calorie checks in headless Chrome. Selenium Manager obtains a matching ChromeDriver if needed.
-- `npm run mobile:build` builds and installs the Android app on a connected emulator/device. Run `npm run appium:setup` once, start Appium with `npx appium`, then run `npm run test:appium` for 300 distinct native food-catalogue search, detail, and calorie checks.
-- Selenium and Appium checks cover those 300 catalogue cases; they are not 300 unrelated feature scenarios. A live k6 run still needs an authorized Supabase project and dedicated test account. The RLS SQL checks need Supabase CLI and a Docker-backed local Supabase stack. Do not treat either cloud/database check as passed until it executes against that configured system.
+Do not report cloud, database, or device checks as passed unless they were run against the corresponding configured service or device. The GitHub Actions database and load workflows use isolated local Supabase instances; the remote shared project is not load-tested or modified by them.

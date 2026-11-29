@@ -1,4 +1,3 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
@@ -30,8 +29,9 @@ import {
   totals,
   units,
 } from "@nutryza/core";
-import type { Entry, Food, Meal, Nutrient, Nutrients, Profile } from "@nutryza/core";
-import { canSyncLocalData, useNutryzaSync } from "@nutryza/sync";
+import type { Entry, Food, Nutrient, Nutrients, Profile } from "@nutryza/core";
+import { emptyUserPreferences, useNutryzaSync } from "@nutryza/sync";
+import type { UserPreferences } from "@nutryza/sync";
 import { authClient } from "./src/auth";
 import catalogueRaw from "../../data/mobile-foods.json";
 
@@ -63,14 +63,12 @@ const labels: Record<Nutrient, string> = {
 const tabs = ["Today", "Foods", "Planner", "Profile", "Account"] as const;
 type Tab = typeof tabs[number];
 type AccountMode = "login" | "register" | "reset" | "update";
-type LocalState = { profile: Profile; entries: Entry[]; syncOwnerId: string | null };
-const initialState: LocalState = { profile: emptyProfile, entries: [], syncOwnerId: null };
 const format = (value: number | null | undefined) =>
   value == null ? "Unknown" : new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(value);
 
-function Action({ title, onPress, secondary = false, disabled = false }: { title: string; onPress: () => void; secondary?: boolean; disabled?: boolean }) {
+function Action({ title, onPress, secondary = false, disabled = false, testID }: { title: string; onPress: () => void; secondary?: boolean; disabled?: boolean; testID?: string }) {
   return (
-    <Pressable disabled={disabled} onPress={onPress} style={[styles.button, secondary && styles.secondaryButton, disabled && styles.buttonDisabled]}>
+    <Pressable testID={testID} accessibilityLabel={testID ?? title} disabled={disabled} onPress={onPress} style={[styles.button, secondary && styles.secondaryButton, disabled && styles.buttonDisabled]}>
       <Text style={[styles.buttonText, secondary && styles.secondaryButtonText]}>{title}</Text>
     </Pressable>
   );
@@ -82,7 +80,7 @@ function NutrientSummary({ values, selected }: { values: Nutrients; selected: Nu
       {selected.map(key => (
         <View key={key} style={styles.nutrientCell}>
           <Text style={styles.muted}>{labels[key]}</Text>
-          <Text style={styles.nutrientValue}>
+          <Text testID={`nutrient-${key}`} accessibilityLabel={`nutrient-${key}`} style={styles.nutrientValue}>
             {format(values[key])} {values[key] == null ? "" : units[key]}
           </Text>
         </View>
@@ -92,14 +90,16 @@ function NutrientSummary({ values, selected }: { values: Nutrients; selected: Nu
 }
 
 export default function App() {
-  const [stored, setStored] = useState<LocalState>(initialState);
-  const [ready, setReady] = useState(false);
-  const [storageError, setStorageError] = useState("");
-  const [tab, setTab] = useState<Tab>("Today");
+  const [profile, setProfile] = useState<Profile>(emptyProfile);
+  const [entries, setEntries] = useState<Entry[]>([]);
+  const [preferences, setPreferences] = useState<UserPreferences>(emptyUserPreferences);
+  const [syncOwnerId, setSyncOwnerId] = useState<string | null>(null);
+  const [ready, setReady] = useState(!authClient);
+  const [authError, setAuthError] = useState("");
+  const [tab, setTab] = useState<Tab>("Account");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Food | null>(null);
   const [grams, setGrams] = useState("100");
-  const [meals, setMeals] = useState<Meal[][]>([]);
   const [plannerNotices, setPlannerNotices] = useState<string[]>([]);
   const [session, setSession] = useState<Session | null>(null);
   const [accountMode, setAccountMode] = useState<AccountMode>("login");
@@ -112,36 +112,34 @@ export default function App() {
   const [accountBusy, setAccountBusy] = useState(false);
 
   useEffect(() => {
-    let active = true;
-    AsyncStorage.getItem("nutryza-mobile")
-      .then(value => {
-        if (!active) return;
-        if (value) {
-          const parsed = JSON.parse(value) as Partial<LocalState>;
-          if (!parsed || !parsed.profile || !Array.isArray(parsed.entries)) {
-            throw new Error("Saved data has an unexpected format.");
-          }
-          setStored({ ...initialState, ...parsed, syncOwnerId: parsed.syncOwnerId ?? null });
-        }
-        setReady(true);
-      })
-      .catch(error => {
-        if (active) setStorageError(`Could not load saved data: ${String(error)}`);
-      });
-    return () => { active = false; };
-  }, []);
-
-  useEffect(() => {
     const client = authClient;
-    if (!client) return;
+    if (!client) {
+      setReady(true);
+      return;
+    }
     const { data: { subscription } } = client.auth.onAuthStateChange((event, nextSession) => {
       setSession(nextSession);
+      setReady(true);
       if (event === "PASSWORD_RECOVERY") setAccountMode("update");
+      if (!nextSession) {
+        setProfile(emptyProfile);
+        setEntries([]);
+        setPreferences(emptyUserPreferences);
+        setSyncOwnerId(null);
+        setTab("Account");
+      }
     });
     client.auth.getSession().then(({ data, error }) => {
-      if (error) setAccountMessage(`Could not restore account session: ${error.message}`);
+      if (error) {
+        setAuthError(`Could not restore account session: ${error.message}`);
+        setSession(null);
+      }
       else setSession(data.session);
-    }).catch(() => setAccountMessage("Could not restore account session."));
+      setReady(true);
+    }).catch(() => {
+      setAuthError("Could not restore account session.");
+      setReady(true);
+    });
     return () => subscription.unsubscribe();
   }, []);
 
@@ -174,35 +172,30 @@ export default function App() {
     if (session?.user) setDisplayName(String(session.user.user_metadata.full_name ?? ""));
   }, [session?.user.id]);
 
-  useEffect(() => {
-    if (!ready) return;
-    AsyncStorage.setItem("nutryza-mobile", JSON.stringify(stored))
-      .then(() => setStorageError(""))
-      .catch(error => setStorageError(`Could not save changes: ${String(error)}`));
-  }, [ready, stored]);
-
-  const target = estimate(stored.profile);
+  const target = estimate(profile);
+  const meals = preferences.savedPlans;
   const userId = session?.user.id ?? null;
-  const entriesForSync = useMemo(() => stored.entries.map(entry => {
+  const entriesForSync = useMemo(() => entries.map(entry => {
     const food = foodById.get(entry.foodId);
     return !entry.foodSnapshot && food
       ? { ...entry, updatedAt: entry.updatedAt ?? new Date().toISOString(), foodSnapshot: foodSnapshot(food) }
       : entry;
-  }), [stored.entries]);
+  }), [entries]);
   const sync = useNutryzaSync(
     authClient,
     userId,
-    stored.profile,
+    profile,
     entriesForSync,
-    value => setStored(current => ({ ...current, profile: value })),
-    value => setStored(current => ({ ...current, entries: value })),
-    ready,
-    canSyncLocalData(stored.syncOwnerId, userId),
-    syncedUserId => setStored(current => ({ ...current, syncOwnerId: syncedUserId })),
+    setProfile,
+    setEntries,
+    ready && Boolean(userId),
+    setSyncOwnerId,
+    preferences,
+    setPreferences,
   );
   const todaysEntries = useMemo(
-    () => stored.entries.filter(entry => entry.date === dateKey() && !entry.deletedAt),
-    [stored.entries],
+    () => entries.filter(entry => entry.date === dateKey() && !entry.deletedAt),
+    [entries],
   );
   const today = history(todaysEntries, foodById, 1)[0];
   const results = useMemo(() => {
@@ -212,30 +205,30 @@ export default function App() {
   const validGrams = Number.isFinite(Number(grams)) && Number(grams) > 0 && Number(grams) <= 10000;
 
   function updateProfile<K extends keyof Profile>(key: K, value: Profile[K]) {
-    setStored(current => ({ ...current, profile: { ...current.profile, [key]: value, updatedAt: new Date().toISOString() } }));
-    setMeals([]);
+    setProfile(current => ({ ...current, [key]: value, updatedAt: new Date().toISOString() }));
+    setPreferences(current => ({ ...current, savedPlans: [] }));
     setPlannerNotices([]);
   }
 
   function addFood(food: Food, amount: number) {
-    setStored(current => ({
+    setEntries(current => [
       ...current,
-      entries: [...current.entries, {
+      {
         id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
         foodId: food.id,
         grams: amount,
         date: dateKey(),
         updatedAt: new Date().toISOString(),
         foodSnapshot: foodSnapshot(food),
-      }],
-    }));
+      },
+    ]);
     setSelected(null);
     setTab("Today");
   }
 
   function generate(days: 1 | 7) {
-    const result = plan(foods, stored.profile, days);
-    setMeals(result.meals);
+    const result = plan(foods, profile, days);
+    setPreferences(current => ({ ...current, savedPlans: result.meals }));
     setPlannerNotices(result.notices);
   }
 
@@ -315,7 +308,7 @@ export default function App() {
     setAccountMessage("");
     try {
       const { error } = await authClient.auth.signOut();
-      setAccountMessage(error?.message ?? "Signed out. Your nutrition data stays saved on this device.");
+      setAccountMessage(error?.message ?? "Signed out. Your nutrition data remains in your Supabase account.");
     } catch {
       setAccountMessage("Unable to sign out. Try again.");
     } finally {
@@ -326,7 +319,16 @@ export default function App() {
   if (!ready) {
     return (
       <SafeAreaView style={styles.loading}>
-        {storageError ? <Text style={styles.error}>{storageError}</Text> : <ActivityIndicator color="#24634f" />}
+        {authError ? <Text style={styles.error}>{authError}</Text> : <ActivityIndicator color="#24634f" />}
+      </SafeAreaView>
+    );
+  }
+
+  if (!authClient) {
+    return (
+      <SafeAreaView style={styles.loading}>
+        <Text style={styles.title}>Supabase required</Text>
+        <Text style={styles.body}>Configure the Supabase project URL and publishable key before using Nutryza. Personal data is not stored on this device.</Text>
       </SafeAreaView>
     );
   }
@@ -335,30 +337,35 @@ export default function App() {
     <SafeAreaView style={styles.safe}>
       <View style={styles.header}>
         <Text style={styles.brand}>✳ Nutryza</Text>
-        <Text style={styles.kicker}>YOUR LOCAL NUTRITION WORKSPACE</Text>
+        <Text style={styles.kicker}>YOUR SUPABASE NUTRITION WORKSPACE</Text>
       </View>
       <View style={styles.nav}>
-        {tabs.map(item => (
-          <Pressable key={item} onPress={() => setTab(item)} style={[styles.navItem, item === tab && styles.navActive]}>
+        {(session ? tabs : ["Account"] as const).map(item => (
+          <Pressable key={item} testID={`tab-${item.toLowerCase()}`} accessibilityLabel={`tab-${item.toLowerCase()}`} onPress={() => setTab(item)} style={[styles.navItem, item === tab && styles.navActive]}>
             <Text style={[styles.navText, item === tab && styles.navActiveText]}>{item}</Text>
           </Pressable>
         ))}
       </View>
-      {storageError ? <Text accessibilityRole="alert" style={styles.error}>{storageError}</Text> : null}
-      {userId && stored.syncOwnerId && stored.syncOwnerId !== userId && sync.status !== "live" ? (
+      {!session ? <View style={styles.card}>
+        <Text style={styles.sectionTitle}>Sign in to Nutryza</Text>
+        <Text style={styles.body}>A Supabase account is required. Profile, food log, favourites, and saved plans are stored in Supabase.</Text>
+        {authError ? <Text accessibilityRole="alert" style={styles.error}>{authError}</Text> : null}
+      </View> : null}
+      {userId && (syncOwnerId !== userId || sync.status !== "live") ? (
         <View style={styles.card}>
           <ActivityIndicator color="#24634f" />
-          <Text style={styles.body}>Loading this account’s data before showing it on this device.</Text>
+          <Text style={styles.body}>Loading your data from Supabase…</Text>
           {sync.error ? <Text accessibilityRole="alert" style={styles.error}>{sync.error}</Text> : null}
         </View>
       ) : <>
+      {userId && sync.status === "error" ? <Text accessibilityRole="alert" style={styles.error}>{sync.error}</Text> : null}
       {tab === "Today" && (
         <ScrollView contentContainerStyle={styles.content}>
           <Text style={styles.title}>Today</Text>
           <View style={styles.hero}>
             <Text style={styles.heroEyebrow}>{new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</Text>
             <Text style={styles.heroTitle}>Make each meal count.</Text>
-            <Text style={styles.heroBody}>Track food and see your nutrition totals. {sync.status === "live" ? "Your account is syncing across devices." : "Your data is saved locally and syncs when connected."}</Text>
+            <Text style={styles.heroBody}>Track food and see your nutrition totals. Your personal data is stored in your Supabase account.</Text>
             <Action title="Browse foods" onPress={() => setTab("Foods")} />
           </View>
           {target ? (
@@ -380,12 +387,9 @@ export default function App() {
               <View key={entry.id} style={styles.listRow}>
                 <Text style={styles.foodName}>{foodById.get(entry.foodId)?.name ?? entry.foodSnapshot?.name ?? entry.foodId}</Text>
                 <Text style={styles.muted}>{format(entry.grams)} g</Text>
-                <Pressable accessibilityLabel={`Remove ${foodById.get(entry.foodId)?.name ?? entry.foodSnapshot?.name ?? "food"} from today's log`} onPress={() => setStored(current => ({
-                  ...current,
-                  entries: current.entries.map(row => row.id === entry.id
-                    ? { ...row, deletedAt: new Date().toISOString(), updatedAt: new Date().toISOString() }
-                    : row),
-                }))}><Text style={styles.inlineAction}>Remove</Text></Pressable>
+                <Pressable accessibilityLabel={`Remove ${foodById.get(entry.foodId)?.name ?? entry.foodSnapshot?.name ?? "food"} from today's log`} onPress={() => setEntries(current => current.map(row => row.id === entry.id
+                  ? { ...row, deletedAt: new Date().toISOString(), updatedAt: new Date().toISOString() }
+                  : row))}><Text style={styles.inlineAction}>Remove</Text></Pressable>
               </View>
             ))}
           </View>
@@ -406,13 +410,14 @@ export default function App() {
           <Text style={styles.caption}>{results.length === 100 ? "Showing first 100 matches" : `${results.length} foods`}</Text>
           {selected ? (
             <ScrollView contentContainerStyle={styles.content}>
-              <View style={styles.card}>
-                <Action title="Back to results" secondary onPress={() => setSelected(null)} />
+              <View testID={`food-detail-${selected.id}`} accessibilityLabel={`food-detail-${selected.id}`} style={styles.card}>
+                <Action title="Back to results" secondary testID="food-back" onPress={() => setSelected(null)} />
                 <Text style={styles.sectionTitle}>{selected.name}</Text>
                 <Text style={styles.body}>{selected.category} · {selected.preparation}</Text>
                 <Text style={styles.caption}>USDA FoodData Central · {selected.source} {selected.version} · record {selected.sourceId}</Text>
                 <TextInput
                   accessibilityLabel="Portion in grams"
+                  testID="food-portion"
                   style={styles.input}
                   keyboardType="decimal-pad"
                   value={grams}
@@ -424,6 +429,7 @@ export default function App() {
                   : <Text style={styles.error}>Enter a portion greater than 0 and at most 10,000 g.</Text>}
                 <Action
                   title="Log this portion"
+                  testID="food-log"
                   onPress={() => {
                     const amount = Number(grams);
                     if (Number.isFinite(amount) && amount > 0 && amount <= 10000) addFood(selected, amount);
@@ -438,7 +444,7 @@ export default function App() {
               keyExtractor={item => item.id}
               keyboardShouldPersistTaps="handled"
               renderItem={({ item }) => (
-                <Pressable style={styles.foodRow} onPress={() => { setSelected(item); setGrams("100"); }}>
+                <Pressable testID={`food-result-${item.id}`} accessibilityLabel={`food-result-${item.id}`} style={styles.foodRow} onPress={() => { setSelected(item); setGrams("100"); }}>
                   <View style={styles.flex}>
                     <Text style={styles.foodName}>{item.name}</Text>
                     <Text style={styles.muted}>{item.category} · {item.source}</Text>
@@ -457,8 +463,8 @@ export default function App() {
           <View style={styles.card}>
             <Text style={styles.body}>Build a reproducible plan from the on-device USDA catalogue. No AI or network connection is required.</Text>
             <View style={styles.buttonRow}>
-              <Action title="Generate day" onPress={() => generate(1)} />
-              <Action title="Generate week" secondary onPress={() => generate(7)} />
+              <Action title="Generate day" testID="planner-generate-day" onPress={() => generate(1)} />
+              <Action title="Generate week" secondary testID="planner-generate-week" onPress={() => generate(7)} />
             </View>
             {plannerNotices.map((notice, index) => <Text key={`${index}-${notice}`} style={styles.notice}>{notice}</Text>)}
           </View>
@@ -497,7 +503,7 @@ export default function App() {
                   accessibilityLabel={label}
                   style={styles.input}
                   keyboardType="decimal-pad"
-                  value={stored.profile[key] ? String(stored.profile[key]) : ""}
+                  value={profile[key] ? String(profile[key]) : ""}
                   onChangeText={value => updateProfile(key, Number(value) || 0)}
                   placeholder={label}
                 />
@@ -506,13 +512,13 @@ export default function App() {
             <Text style={styles.label}>Equation coefficient</Text>
             <View style={styles.buttonRow}>
               {(["female", "male"] as const).map(value => (
-                <Action key={value} title={value === "female" ? "Female" : "Male"} secondary={stored.profile.equation !== value} onPress={() => updateProfile("equation", value)} />
+                <Action key={value} title={value === "female" ? "Female" : "Male"} secondary={profile.equation !== value} onPress={() => updateProfile("equation", value)} />
               ))}
             </View>
             <Text style={styles.label}>Activity level</Text>
             <View style={styles.wrapRow}>
               {Object.keys(activity).map(value => (
-                <Action key={value} title={value} secondary={stored.profile.activity !== value} onPress={() => updateProfile("activity", value as Profile["activity"])} />
+                <Action key={value} title={value} secondary={profile.activity !== value} onPress={() => updateProfile("activity", value as Profile["activity"])} />
               ))}
             </View>
             {target ? (
@@ -523,8 +529,8 @@ export default function App() {
           <View style={styles.card}>
             <Text style={styles.sectionTitle}>Planning preferences</Text>
             <View style={styles.buttonRow}>
-              <Action title="Any diet" secondary={stored.profile.diet !== "any"} onPress={() => updateProfile("diet", "any")} />
-              <Action title="Plant-based" secondary={stored.profile.diet !== "plant"} onPress={() => updateProfile("diet", "plant")} />
+              <Action title="Any diet" secondary={profile.diet !== "any"} onPress={() => updateProfile("diet", "any")} />
+              <Action title="Plant-based" secondary={profile.diet !== "plant"} onPress={() => updateProfile("diet", "plant")} />
             </View>
             {([
               ["allergies", "Allergies (comma-separated)"],
@@ -537,7 +543,7 @@ export default function App() {
                 <TextInput
                   accessibilityLabel={label}
                   style={styles.input}
-                  value={stored.profile[key]}
+                  value={profile[key]}
                   onChangeText={value => updateProfile(key, value)}
                   placeholder={label}
                 />
@@ -545,17 +551,17 @@ export default function App() {
             ))}
             <Text style={styles.label}>Care-team menu (optional)</Text>
             <Text>Copy prescribed portions, one food per line: day number, Breakfast/Lunch/Dinner/Snack, USDA ID, grams. Enter Indian in regional preferences for Indian suggestions.</Text>
-            <TextInput accessibilityLabel="Care-team menu" multiline style={styles.input} value={stored.profile.carePlan ?? ""} onChangeText={value => updateProfile("carePlan", value)} />
+            <TextInput accessibilityLabel="Care-team menu" multiline style={styles.input} value={profile.carePlan ?? ""} onChangeText={value => updateProfile("carePlan", value)} />
             <Text style={styles.label}>Health conditions</Text>
             {rules.map(rule => {
-              const checked = stored.profile.conditions.includes(rule.condition);
+              const checked = profile.conditions.includes(rule.condition);
               return (
                 <Pressable
                   key={rule.id}
                   style={styles.checkRow}
                   onPress={() => updateProfile("conditions", checked
-                    ? stored.profile.conditions.filter(value => value !== rule.condition)
-                    : [...stored.profile.conditions, rule.condition])}
+                    ? profile.conditions.filter(value => value !== rule.condition)
+                    : [...profile.conditions, rule.condition])}
                 >
                   <Text style={styles.checkMark}>{checked ? "☑" : "☐"}</Text>
                   <Text style={styles.body}>{rule.condition}</Text>
@@ -572,17 +578,17 @@ export default function App() {
           {!authClient ? (
             <View style={styles.card}>
               <Text style={styles.sectionTitle}>Cloud account unavailable</Text>
-              <Text style={styles.body}>Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY in apps/mobile/.env, then restart Expo. Do not put a service-role key in the app.</Text>
-              <Text style={styles.caption}>Nutrition data continues to work locally. Apply the Supabase sync migration before enabling cross-device sync.</Text>
+              <Text style={styles.body}>Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY in apps/mobile/.env, then restart Expo. Never put a Supabase secret key in the app.</Text>
+              <Text style={styles.caption}>Personal data is only available after a successful Supabase connection and account sign-in.</Text>
             </View>
           ) : session ? (
             <>
               <View style={styles.card}>
                 <Text style={styles.sectionTitle}>Signed in</Text>
                 <Text style={styles.body}>{session.user.email}</Text>
-                <Text style={styles.caption}>Cloud sync: {sync.status === "live" ? "Live" : sync.status === "syncing" || sync.status === "connecting" ? "Connecting" : sync.status === "error" ? "Needs attention" : "Local only"}</Text>
+                <Text style={styles.caption}>Data source: {sync.status === "live" ? "Supabase" : sync.status === "syncing" || sync.status === "connecting" ? "Connecting to Supabase" : "Unavailable"}</Text>
                 {sync.error ? <Text accessibilityRole="alert" style={styles.error}>{sync.error}</Text> : null}
-                <Text style={styles.caption}>Your profile and food log sync to this account. They remain available on this device when offline.</Text>
+                <Text style={styles.caption}>Your profile, food log, favourites, and saved plans are stored in Supabase.</Text>
                 <View style={styles.field}>
                   <Text style={styles.label}>Display name</Text>
                   <TextInput accessibilityLabel="Display name" style={styles.input} value={displayName} onChangeText={setDisplayName} />
@@ -609,7 +615,7 @@ export default function App() {
           ) : (
             <View style={styles.card}>
               <Text style={styles.sectionTitle}>{accountMode === "register" ? "Create your account" : accountMode === "reset" ? "Reset password" : "Sign in"}</Text>
-              <Text style={styles.body}>Sign in to sync your profile and food log between web and mobile. You can keep using Nutryza offline without an account.</Text>
+              <Text style={styles.body}>Sign in to access Nutryza. Personal data is stored in Supabase and is not saved locally.</Text>
               <View style={styles.field}>
                 <Text style={styles.label}>Email</Text>
                 <TextInput accessibilityLabel="Email" style={styles.input} autoCapitalize="none" autoComplete="email" keyboardType="email-address" value={accountEmail} onChangeText={setAccountEmail} />

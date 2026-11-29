@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { activity, emptyProfile, isFoodSnapshot } from "@nutryza/core";
-import type { Entry, FoodSnapshot, Profile } from "@nutryza/core";
+import type { Entry, FoodSnapshot, Meal, Profile } from "@nutryza/core";
 
 type CloudProfileRow = { user_id: string; profile: unknown; updated_at: string };
 type CloudEntryRow = {
@@ -14,11 +14,12 @@ type CloudEntryRow = {
   deleted_at: string | null;
   updated_at: string;
 };
-type RemoteState = { profile: Profile | null; entries: Entry[] };
-export type SyncStatus = "local" | "connecting" | "syncing" | "live" | "error";
+type CloudPreferencesRow = { user_id: string; preferences: unknown; updated_at: string };
+export type UserPreferences = { favorites: string[]; savedPlans: Meal[][] };
+export const emptyUserPreferences: UserPreferences = { favorites: [], savedPlans: [] };
+type RemoteState = { profile: Profile | null; entries: Entry[]; preferences: UserPreferences | null };
+export type SyncStatus = "idle" | "connecting" | "syncing" | "live" | "error";
 export type SyncState = { status: SyncStatus; error: string | null };
-export const canSyncLocalData = (ownerId: string | null, userId: string | null) =>
-  ownerId === null || ownerId === userId;
 
 function describeError(error: unknown) {
   return error instanceof Error ? error.message : String(error);
@@ -68,6 +69,23 @@ function fromEntryRow(row: CloudEntryRow): Entry {
   };
 }
 
+export function isUserPreferences(value: unknown): value is UserPreferences {
+  if (!value || typeof value !== "object") return false;
+  const preferences = value as Record<string, unknown>;
+  return Array.isArray(preferences.favorites)
+    && preferences.favorites.every(id => typeof id === "string")
+    && Array.isArray(preferences.savedPlans)
+    && preferences.savedPlans.every(day => Array.isArray(day)
+      && day.every(meal => meal !== null && typeof meal === "object"
+        && typeof (meal as Record<string, unknown>).name === "string"
+        && Array.isArray((meal as Record<string, unknown>).items)));
+}
+
+function fromPreferencesRow(row: CloudPreferencesRow): UserPreferences {
+  if (!isUserPreferences(row.preferences)) throw new Error("Cloud preferences have an invalid format.");
+  return row.preferences;
+}
+
 function time(entry: Entry) {
   return entry.updatedAt ? Date.parse(entry.updatedAt) || 0 : 0;
 }
@@ -85,6 +103,8 @@ export function mergeEntries(local: Entry[], remote: Entry[]) {
 async function loadRemote(client: SupabaseClient, userId: string): Promise<RemoteState> {
   const profilePromise = client.from("nutryza_profiles")
     .select("user_id, profile, updated_at").eq("user_id", userId).maybeSingle();
+  const preferencesPromise = client.from("nutryza_user_preferences")
+    .select("user_id, preferences, updated_at").eq("user_id", userId).maybeSingle();
   const rows: CloudEntryRow[] = [];
   for (let offset = 0; ; offset += 500) {
     const result = await client.from("nutryza_food_entries")
@@ -98,9 +118,13 @@ async function loadRemote(client: SupabaseClient, userId: string): Promise<Remot
   const profileResult = await profilePromise;
   if (profileResult.error) throw profileResult.error;
   const row = profileResult.data as CloudProfileRow | null;
+  const preferencesResult = await preferencesPromise;
+  if (preferencesResult.error) throw preferencesResult.error;
+  const preferencesRow = preferencesResult.data as CloudPreferencesRow | null;
   return {
     profile: row ? fromProfileRow(row) : null,
     entries: rows.map(fromEntryRow),
+    preferences: preferencesRow ? fromPreferencesRow(preferencesRow) : null,
   };
 }
 
@@ -109,6 +133,15 @@ async function saveProfile(client: SupabaseClient, userId: string, profile: Prof
     user_id: userId,
     profile,
     updated_at: profile.updatedAt ?? new Date().toISOString(),
+  }, { onConflict: "user_id" });
+  if (error) throw error;
+}
+
+async function savePreferences(client: SupabaseClient, userId: string, preferences: UserPreferences) {
+  const { error } = await client.from("nutryza_user_preferences").upsert({
+    user_id: userId,
+    preferences,
+    updated_at: new Date().toISOString(),
   }, { onConflict: "user_id" });
   if (error) throw error;
 }
@@ -138,29 +171,32 @@ export function useNutryzaSync(
   setProfile: (value: Profile) => void,
   setEntries: (value: Entry[]) => void,
   localReady: boolean,
-  canMigrateLocal = true,
   onSynced?: (userId: string) => void,
+  preferences: UserPreferences = emptyUserPreferences,
+  setPreferences?: (value: UserPreferences) => void,
 ) {
-  const [status, setStatus] = useState<SyncStatus>("local");
+  const [status, setStatus] = useState<SyncStatus>("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const latest = useRef({ profile, entries });
-  const callbacks = useRef({ setProfile, setEntries, onSynced });
-  const allowLocal = useRef(canMigrateLocal);
+  const latest = useRef({ profile, entries, preferences });
+  const callbacks = useRef({ setProfile, setEntries, onSynced, setPreferences });
   const profileSynced = useRef("");
+  const preferencesSynced = useRef("");
   const entrySynced = useRef(new Map<string, Entry>());
   const activeUser = useRef<string | null>(null);
+  const loadedForUser = useRef<string | null>(null);
   const retryNow = useRef<() => void>(() => undefined);
-  latest.current = { profile, entries };
-  callbacks.current = { setProfile, setEntries, onSynced };
-  allowLocal.current = canMigrateLocal;
+  latest.current = { profile, entries, preferences };
+  callbacks.current = { setProfile, setEntries, onSynced, setPreferences };
 
   useEffect(() => {
     if (!localReady) return;
     if (!client || !userId) {
       activeUser.current = null;
+      loadedForUser.current = null;
       profileSynced.current = "";
+      preferencesSynced.current = "";
       entrySynced.current.clear();
-      setStatus("local");
+      setStatus("idle");
       setErrorMessage(null);
       return;
     }
@@ -171,7 +207,9 @@ export function useNutryzaSync(
     let snapshotRunning = false;
     let snapshotQueued = false;
     activeUser.current = userId;
+    loadedForUser.current = null;
     profileSynced.current = "";
+    preferencesSynced.current = "";
     entrySynced.current.clear();
     setStatus("connecting");
     setErrorMessage(null);
@@ -190,6 +228,12 @@ export function useNutryzaSync(
       if (signature !== JSON.stringify(current)) callbacks.current.setEntries(merged);
     };
 
+    const applyPreferences = (incoming: UserPreferences) => {
+      const signature = JSON.stringify(incoming);
+      preferencesSynced.current = signature;
+      callbacks.current.setPreferences?.(incoming);
+    };
+
     const reconcile = async () => {
       if (disposed || snapshotRunning) {
         snapshotQueued = true;
@@ -201,24 +245,37 @@ export function useNutryzaSync(
         const remote = await loadRemote(client, userId);
         if (disposed || activeUser.current !== userId) return;
         const local = latest.current;
-        const canAdopt = allowLocal.current;
+        const canAdopt = loadedForUser.current === userId;
         const merged = mergeEntries(canAdopt ? local.entries : [], remote.entries);
         const localProfileSignature = JSON.stringify(local.profile);
         const remoteProfileTime = remote.profile?.updatedAt ? Date.parse(remote.profile.updatedAt) : 0;
         const localProfileTime = local.profile.updatedAt ? Date.parse(local.profile.updatedAt) : 0;
-        const localProfilePending = localProfileTime > remoteProfileTime
-          || (Boolean(profileSynced.current) && localProfileSignature !== profileSynced.current);
+        const localProfilePending = canAdopt && (
+          localProfileTime > remoteProfileTime
+          || (Boolean(profileSynced.current) && localProfileSignature !== profileSynced.current)
+        );
+        const localPreferencesPending = canAdopt && Boolean(preferencesSynced.current)
+          && JSON.stringify(local.preferences) !== preferencesSynced.current;
         const nextProfile = remote.profile
           ? localProfilePending ? local.profile : remote.profile
           : canAdopt ? local.profile : emptyProfile;
+        const nextPreferences = remote.preferences
+          ? localPreferencesPending ? local.preferences : remote.preferences
+          : canAdopt ? local.preferences : emptyUserPreferences;
         entrySynced.current = new Map(merged.map(entry => [entry.id, entry]));
         if (JSON.stringify(nextProfile) !== JSON.stringify(local.profile)) callbacks.current.setProfile(nextProfile);
         if (JSON.stringify(merged) !== JSON.stringify(local.entries)) callbacks.current.setEntries(merged);
+        if (JSON.stringify(nextPreferences) !== JSON.stringify(local.preferences)) callbacks.current.setPreferences?.(nextPreferences);
 
         if (!remote.profile || JSON.stringify(nextProfile) !== JSON.stringify(remote.profile)) {
           await saveProfile(client, userId, nextProfile);
         }
+        if (!remote.preferences || JSON.stringify(nextPreferences) !== JSON.stringify(remote.preferences)) {
+          await savePreferences(client, userId, nextPreferences);
+        }
         profileSynced.current = JSON.stringify(nextProfile);
+        preferencesSynced.current = JSON.stringify(nextPreferences);
+        loadedForUser.current = userId;
         const remoteById = new Map(remote.entries.map(entry => [entry.id, entry]));
         const missingOrNewer = (canAdopt ? merged : []).filter(entry => {
           const remoteEntry = remoteById.get(entry.id);
@@ -252,6 +309,10 @@ export function useNutryzaSync(
         table: "nutryza_profiles",
         filter: `user_id=eq.${userId}`,
       }, payload => {
+        if (loadedForUser.current !== userId) {
+          void reconcile();
+          return;
+        }
         const row = payload.new as CloudProfileRow | undefined;
         if (!row?.profile) {
           void reconcile();
@@ -288,6 +349,10 @@ export function useNutryzaSync(
         table: "nutryza_food_entries",
         filter: `user_id=eq.${userId}`,
       }, payload => {
+        if (loadedForUser.current !== userId) {
+          void reconcile();
+          return;
+        }
         if (payload.eventType === "DELETE") {
           void reconcile();
           return;
@@ -304,6 +369,43 @@ export function useNutryzaSync(
               }
             });
           } else applyEntry(incoming);
+        } catch (error) {
+          if (!disposed) {
+            setErrorMessage(describeError(error));
+            setStatus("error");
+          }
+        }
+      })
+      .on("postgres_changes", {
+        event: "*",
+        schema: "public",
+        table: "nutryza_user_preferences",
+        filter: `user_id=eq.${userId}`,
+      }, payload => {
+        if (loadedForUser.current !== userId) {
+          void reconcile();
+          return;
+        }
+        if (payload.eventType === "DELETE") {
+          void reconcile();
+          return;
+        }
+        try {
+          const incoming = fromPreferencesRow(payload.new as CloudPreferencesRow);
+          const local = latest.current.preferences;
+          if (JSON.stringify(local) === preferencesSynced.current) applyPreferences(incoming);
+          else void savePreferences(client, userId, local).then(() => {
+            preferencesSynced.current = JSON.stringify(local);
+            if (!disposed) {
+              setErrorMessage(null);
+              setStatus("live");
+            }
+          }).catch(error => {
+            if (!disposed) {
+              setErrorMessage(describeError(error));
+              setStatus("error");
+            }
+          });
         } catch (error) {
           if (!disposed) {
             setErrorMessage(describeError(error));
@@ -338,14 +440,16 @@ export function useNutryzaSync(
   }, [client, status, userId]);
 
   useEffect(() => {
-    if (!localReady || !client || !userId || !allowLocal.current || status !== "live" || activeUser.current !== userId) return;
+    if (!localReady || !client || !userId || status !== "live" || activeUser.current !== userId) return;
     const profileSignature = JSON.stringify(profile);
+    const preferencesSignature = JSON.stringify(preferences);
     const changedEntries = entries.filter(entry => {
       const synced = entrySynced.current.get(entry.id);
       return !synced || JSON.stringify(synced) !== JSON.stringify(entry);
     });
     const profileChanged = profileSignature !== profileSynced.current;
-    if (!profileChanged && !changedEntries.length) return;
+    const preferencesChanged = preferencesSignature !== preferencesSynced.current;
+    if (!profileChanged && !changedEntries.length && !preferencesChanged) return;
 
     let cancelled = false;
     const timer = setTimeout(async () => {
@@ -357,6 +461,10 @@ export function useNutryzaSync(
         if (changedEntries.length) {
           await saveEntries(client, userId, changedEntries);
           for (const entry of changedEntries) entrySynced.current.set(entry.id, entry);
+        }
+        if (preferencesChanged) {
+          await savePreferences(client, userId, preferences);
+          preferencesSynced.current = preferencesSignature;
         }
         if (!cancelled) setStatus("live");
         if (!cancelled) setErrorMessage(null);
@@ -371,7 +479,7 @@ export function useNutryzaSync(
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [client, entries, localReady, profile, status, userId]);
+  }, [client, entries, localReady, preferences, profile, status, userId]);
 
   return { status, error: errorMessage };
 }

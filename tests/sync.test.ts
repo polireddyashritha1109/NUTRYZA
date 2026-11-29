@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { canSyncLocalData, mergeEntries } from "../packages/sync/index.ts";
+import { emptyUserPreferences, isUserPreferences, mergeEntries } from "../packages/sync/index.ts";
 import { dateKey, foodSnapshot, history } from "../packages/core/index.ts";
 import type { Entry, Food, Nutrients } from "../packages/core/index.ts";
 
@@ -42,7 +42,7 @@ test("sync resolves edits by update time and propagates tombstone removals", () 
   assert.deepEqual(mergeEntries([local], [cloud]), [cloud]);
 });
 
-test("sync preserves a newer offline edit over an older cloud version", () => {
+test("sync preserves a newer in-memory edit over an older cloud version", () => {
   const local = entry("shared", 80, "2026-11-27T10:02:00Z");
   const cloud = entry("shared", 120, "2026-11-27T10:01:00Z");
   assert.deepEqual(mergeEntries([local], [cloud]), [local]);
@@ -64,8 +64,9 @@ test("nutrition history calculates synced foods absent from the local catalogue"
   assert.equal(rows[0].nutrients?.energy, 100);
 });
 
-test("local data migrates once but is never synced into another account", () => {
-  assert.equal(canSyncLocalData(null, "user-a"), true);
-  assert.equal(canSyncLocalData("user-a", "user-a"), true);
-  assert.equal(canSyncLocalData("user-a", "user-b"), false);
+test("cloud preferences reject malformed favorites and saved plans", () => {
+  assert.equal(isUserPreferences(emptyUserPreferences), true);
+  assert.equal(isUserPreferences({ favorites: [1], savedPlans: [] }), false);
+  assert.equal(isUserPreferences({ favorites: [], savedPlans: [[{ name: "Lunch", items: [] }]] }), true);
+  assert.equal(isUserPreferences({ favorites: [], savedPlans: [[{ items: [] }]] }), false);
 });

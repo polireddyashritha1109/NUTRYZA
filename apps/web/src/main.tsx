@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { activity, dateKey, emptyProfile, estimate, foodSnapshot, history, keys, matches, plan, portion, rules, totals, units } from "@nutryza/core";
-import type { Entry, Food, Meal, Nutrient, Nutrients, Profile } from "@nutryza/core";
+import type { Entry, Food, Nutrient, Nutrients, Profile } from "@nutryza/core";
 import raw from "../../../data/foods.json";
 import inventory from "../../../data/inventory.json";
-import { useLocalState } from "./storage";
 import { Account } from "./account";
-import { client, useAccountUserId } from "./cloud";
-import { canSyncLocalData, useNutryzaSync } from "@nutryza/sync";
+import { client, useAccountSession } from "./cloud";
+import { emptyUserPreferences, useNutryzaSync } from "@nutryza/sync";
+import type { UserPreferences } from "@nutryza/sync";
 import "./style.css";
 
 const foods: Food[] = raw as Food[];
@@ -31,11 +31,10 @@ function NutrientTable({ values, targets }: { values: Nutrients; targets?: Parti
 }
 function App() {
   const [section, navigate] = useState<Section>("Overview");
-  const [profile, setProfile, profileReady, profileError] = useLocalState("profile", emptyProfile);
-  const [entries, setEntries, entriesReady, entriesError] = useLocalState<Entry[]>("entries", []);
-  const [syncOwnerId, setSyncOwnerId, syncOwnerReady, syncOwnerError] = useLocalState<string | null>("sync-owner", null);
-  const [favorites, setFavorites] = useLocalState<string[]>("favorites", []);
-  const [saved, setSaved] = useLocalState<Meal[][]>("plan", []);
+  const [profile, setProfile] = useState(emptyProfile);
+  const [entries, setEntries] = useState<Entry[]>([]);
+  const [preferences, setPreferences] = useState<UserPreferences>(emptyUserPreferences);
+  const [cloudOwnerId, setCloudOwnerId] = useState<string | null>(null);
   const [notices, setNotices] = useState<string[]>([]);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
@@ -51,11 +50,12 @@ function App() {
       ? { ...entry, updatedAt: entry.updatedAt ?? new Date().toISOString(), foodSnapshot: foodSnapshot(food) }
       : entry;
   }), [entries]);
-  const accountUserId = useAccountUserId();
-  const syncStatus = useNutryzaSync(client, accountUserId, profile, entriesForSync,
-    value => setProfile(value), value => setEntries(value), profileReady && entriesReady && syncOwnerReady,
-    canSyncLocalData(syncOwnerId, accountUserId),
-    userId => setSyncOwnerId(userId));
+  const accountSession = useAccountSession();
+  const syncStatus = useNutryzaSync(client, accountSession.userId, profile, entriesForSync,
+    setProfile, setEntries, accountSession.ready && Boolean(accountSession.userId),
+    setCloudOwnerId, preferences, setPreferences);
+  const favorites = preferences.favorites;
+  const saved = preferences.savedPlans;
   const target = estimate(profile);
   const today = history(entries, byId, 1)[0];
   const recent = useMemo(() => history(entries, byId, period), [entries, period]);
@@ -64,7 +64,7 @@ function App() {
   const validGrams = Number.isFinite(grams) && grams > 0 && grams <= 10000;
   const update = <K extends keyof Profile>(key: K, value: Profile[K]) => {
     setProfile(old => ({ ...old, [key]: value, updatedAt: new Date().toISOString() }));
-    if (saved.length) setSaved([]);
+    if (saved.length) setPreferences(old => ({ ...old, savedPlans: [] }));
     setNotices([]);
   };
   function log(food: Food, amount: number) {
@@ -82,21 +82,26 @@ function App() {
     link.click();
     setTimeout(() => URL.revokeObjectURL(href), 1000);
   }
+  if (!client) return <div className="shell"><main id="main"><header><p>YOUR NUTRITION WORKSPACE</p><h1>Supabase required</h1></header>
+    <p role="alert">Configure the Supabase project URL and publishable key before using Nutryza. Personal data is not stored on this device.</p></main></div>;
+  if (!accountSession.ready) return <div className="shell"><main id="main"><p role="status">Connecting to Supabase…</p></main></div>;
+  if (accountSession.error) return <div className="shell"><main id="main"><header><p>YOUR NUTRITION WORKSPACE</p><h1>Account session unavailable</h1></header>
+    <p role="alert">{accountSession.error}</p><Account /></main></div>;
+  if (!accountSession.userId) return <div className="shell"><main id="main"><header><p>YOUR NUTRITION WORKSPACE</p><h1>Sign in to Nutryza</h1></header>
+    <p>Sign in or create an account to use Nutryza. Personal data is stored in Supabase, not in browser storage.</p><Account /></main></div>;
+  if (syncStatus.status === "error") return <div className="shell"><main id="main"><header><p>YOUR NUTRITION WORKSPACE</p><h1>Supabase connection error</h1></header>
+    <p role="alert">{syncStatus.error}</p><p>Personal data is unavailable until Supabase sync succeeds.</p><Account /></main></div>;
+  if (cloudOwnerId !== accountSession.userId || syncStatus.status !== "live") {
+    return <div className="shell"><main id="main"><p role="status">Loading your data from Supabase…</p></main></div>;
+  }
   return <div className="shell">
     <aside><div className="brand"><span aria-hidden="true">✳</span> Nutryza</div>
       <nav aria-label="Main navigation">{sections.map(item =>
         <button key={item} aria-current={section === item ? "page" : undefined} onClick={() => navigate(item)}>{item}</button>)}</nav>
-      <div className="offline"><span /> Local workspace</div>
+      <div className="offline"><span /> Supabase account</div>
     </aside>
     <main id="main"><header><p>YOUR NUTRITION WORKSPACE</p><h1>{section}</h1></header>
-    {accountUserId && <p role={syncStatus.status === "error" ? "alert" : "status"}>
-      Account data sync: {syncStatus.status === "live" ? "Live" : syncStatus.status === "syncing" || syncStatus.status === "connecting" ? "Connecting" : syncStatus.status === "error" ? `Error: ${syncStatus.error}` : "Needs connection"}
-    </p>}
-    {(profileError || entriesError || syncOwnerError) && <p role="alert">{profileError || entriesError || syncOwnerError}</p>}
-    {(!profileReady || !entriesReady || !syncOwnerReady) ? <p role="status">Loading local data…</p>
-      : accountUserId && syncOwnerId && syncOwnerId !== accountUserId && syncStatus.status !== "live"
-        ? <p role={syncStatus.status === "error" ? "alert" : "status"}>Loading this account’s data before showing it on this device. {syncStatus.error}</p>
-        : <>
+    <p role="status">Account data source: Supabase</p>
     {section === "Overview" && <>
       <div className="hero"><div><p>{new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</p>
         <h2>Make each meal count.</h2><p>See what you’ve logged today and plan your next meal.</p>
@@ -126,7 +131,7 @@ function App() {
       <fieldset><legend>Health conditions</legend>{rules.map(rule => <label className="check" key={rule.id}><input type="checkbox" checked={profile.conditions.includes(rule.condition)}
         onChange={e => update("conditions", e.target.checked ? [...profile.conditions, rule.condition] : profile.conditions.filter(value => value !== rule.condition))} />{rule.condition}</label>)}</fieldset>
       <p>{target ? `Estimated maintenance ${fmt(target.energy)} kcal/day · Estimated resting expenditure ${fmt(target.resting)} kcal/day · BMI ${fmt(target.bmi)}` : "Enter valid measurements for estimated adult energy needs."}</p>
-      <small>Edits are saved on this device. Changing your profile clears your saved plan.</small>
+      <small>Edits are saved to Supabase. Changing your profile clears your saved plan.</small>
     </article>}
     {section === "Food catalogue" && <>
       <article><div className="toolbar"><label>Search foods<input type="search" value={query} onChange={e => { setQuery(e.target.value); setPage(0); }} placeholder="Try chana or brown rice" /></label>
@@ -136,7 +141,7 @@ function App() {
         <ul className="food-list">{results.slice(page * 20, page * 20 + 20).map(food =>
           <li key={food.id}><button className="food-link" onClick={() => { setSelected(food); setGrams(100); }}>{food.name}<small>{food.category} · {food.source}</small></button>
             <button className="secondary" aria-label={`${favorites.includes(food.id) ? "Remove favourite" : "Favourite"} ${food.name}`}
-              onClick={() => { setFavorites(old => old.includes(food.id) ? old.filter(id => id !== food.id) : [...old, food.id]); if (onlyFavorites) setPage(0); }}>{favorites.includes(food.id) ? "★" : "☆"}</button></li>)}</ul>
+              onClick={() => { setPreferences(old => ({ ...old, favorites: old.favorites.includes(food.id) ? old.favorites.filter(id => id !== food.id) : [...old.favorites, food.id] })); if (onlyFavorites) setPage(0); }}>{favorites.includes(food.id) ? "★" : "☆"}</button></li>)}</ul>
         {!results.length && <p>Try another food name or category.</p>}
         <div className="toolbar"><button disabled={!page} onClick={() => setPage(page - 1)}>Previous</button><span>Page {page + 1}</span>
           <button disabled={(page + 1) * 20 >= results.length} onClick={() => setPage(page + 1)}>Next</button></div>
@@ -152,7 +157,7 @@ function App() {
       </article>}
     </>}
     {section === "Meal planner" && <article><h2>Generate a meal plan</h2>
-      <div className="toolbar">{([1, 7] as const).map(days => <button key={days} onClick={() => { const result = plan(foods, profile, days); setSaved(result.meals); setNotices(result.notices); }}>{days === 1 ? "Generate day" : "Generate week"}</button>)}</div>
+      <div className="toolbar">{([1, 7] as const).map(days => <button key={days} onClick={() => { const result = plan(foods, profile, days); setPreferences(old => ({ ...old, savedPlans: result.meals })); setNotices(result.notices); }}>{days === 1 ? "Generate day" : "Generate week"}</button>)}</div>
       <div role="status">{notices.map(notice => <p key={notice}>{notice}</p>)}</div>
       {saved.map((day, index) => {
         const dayTotals = totals(day.flatMap(meal => meal.items));
@@ -186,7 +191,6 @@ function App() {
     {section === "Data & rules" && <article><h2>Catalogue provenance</h2>
       {catalogueInventory.map(row => <p key={row.source}>{row.source} · {row.version} · {number.format(row.records)} records · <a href={row.url}>Source archive</a></p>)}
       <h2>Recommendation rule register</h2>{rules.map(rule => <details key={rule.id}><summary>{rule.condition}</summary><p>{rule.constraint}. {rule.explanation} {rule.limitation}</p><p>Expert review pending · <a href={rule.source}>{rule.version}</a></p></details>)}</article>}
-    </>}
     </main>
   </div>;
 }

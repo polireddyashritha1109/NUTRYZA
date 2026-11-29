@@ -1,0 +1,125 @@
+name: Appium Android Mobile Application Testing
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: appium-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  appium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5.6.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-qa.txt
+      - uses: actions/setup-java@v4.7.1
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.67.0
+      - name: Install dependencies
+        run: |
+          npm ci
+          python -m pip install -r requirements-qa.txt
+      - name: Start isolated Supabase and create test account
+        shell: bash
+        run: |
+          if ! supabase start > "$RUNNER_TEMP/supabase-start.log" 2>&1; then
+            echo "Isolated Supabase startup failed; generated local credentials are withheld from logs."
+            exit 1
+          fi
+          supabase db reset
+          eval "$(supabase status -o env)"
+          echo "::add-mask::$SERVICE_ROLE_KEY"
+          {
+            echo "SUPABASE_URL=$API_URL"
+            echo "SUPABASE_ANON_KEY=$ANON_KEY"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+            echo "SUPABASE_TEST_EMAIL=qa-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}@example.invalid"
+            echo "SUPABASE_TEST_PASSWORD=LocalTest123!"
+          } >> "$GITHUB_ENV"
+      - name: Create isolated QA user
+        run: python scripts/create_qa_supabase_user.py
+      - name: Clear local service-role key from later steps
+        run: echo "SUPABASE_SERVICE_ROLE_KEY=" >> "$GITHUB_ENV"
+      - name: Build, install, and test on Android emulator
+        id: appium-tests
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2.4.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -no-audio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: |
+            mkdir -p artifacts/qa/appium
+            export EXPO_PUBLIC_SUPABASE_URL="${SUPABASE_URL/127.0.0.1/10.0.2.2}"
+            export EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$SUPABASE_ANON_KEY"
+            cd apps/mobile
+            npx expo prebuild --platform android --non-interactive
+            cd android
+            ./gradlew assembleDebug
+            cd "$GITHUB_WORKSPACE"
+            APK="$GITHUB_WORKSPACE/apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk"
+            adb install -r "$APK"
+            adb shell pm path com.nutryza.app
+            npx appium driver install uiautomator2
+            npx appium --address 0.0.0.0 --port 4723 > artifacts/qa/appium/appium-server.log 2>&1 &
+            for attempt in $(seq 1 60); do
+              if curl --fail --silent http://127.0.0.1:4723/status > /dev/null; then break; fi
+              sleep 2
+            done
+            curl --fail --silent http://127.0.0.1:4723/status > /dev/null
+            export APPIUM_URL=http://127.0.0.1:4723
+            export APPIUM_APP_PATH="$APK"
+            export ANDROID_SERIAL=emulator-5554
+            export QA_ARTIFACT_DIR=artifacts/qa/appium
+            python -m pytest -vv tests/automation/test_appium_mobile.py \
+              --timeout=120 \
+              --junitxml=artifacts/qa/appium/junit.xml || {
+                adb logcat -d -t 1000 -s AndroidRuntime:E > artifacts/qa/appium/android-crash-log.txt
+                exit 1
+              }
+      - name: Generate workbook, graphs, and job summary
+        if: always()
+        env:
+          QA_ENVIRONMENT: ubuntu-latest / Android API 35 / isolated Supabase
+          QA_DEVICE: Pixel 2 Android emulator
+          ANDROID_API_LEVEL: "35"
+        run: |
+          if [ -f artifacts/qa/appium/junit.xml ]; then
+            python scripts/qa_reports.py appium --junit artifacts/qa/appium/junit.xml --output-dir artifacts/qa/appium
+          else
+            python scripts/qa_reports.py appium --output-dir artifacts/qa/appium --status BLOCKED
+          fi
+          cat artifacts/qa/appium/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4.6.2
+        if: always()
+        with:
+          name: appium-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/qa/appium/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Propagate emulator or test failure
+        if: always() && steps.appium-tests.outcome == 'failure'
+        run: exit 1

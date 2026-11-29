@@ -1,0 +1,130 @@
+name: Performance and Load Testing
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: k6 workload profile
+        type: choice
+        required: true
+        default: load
+        options:
+          - smoke
+          - load
+          - stress
+          - spike
+          - endurance
+      p95_target_ms:
+        description: Configurable P95 response-time target in milliseconds
+        type: string
+        required: true
+        default: "500"
+      failure_rate_target:
+        description: Configurable maximum HTTP failure rate (ratio)
+        type: string
+        required: true
+        default: "0.01"
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: performance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5.6.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-qa.txt
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.67.0
+      - name: Install report dependencies
+        run: |
+          python -m pip install -r requirements-qa.txt
+          mkdir -p artifacts/qa/performance
+      - name: Start isolated Supabase and create test account
+        shell: bash
+        run: |
+          if ! supabase start > "$RUNNER_TEMP/supabase-start.log" 2>&1; then
+            echo "Isolated Supabase startup failed; generated local credentials are withheld from logs."
+            exit 1
+          fi
+          supabase db reset
+          eval "$(supabase status -o env)"
+          echo "::add-mask::$SERVICE_ROLE_KEY"
+          {
+            echo "SUPABASE_URL=$API_URL"
+            echo "SUPABASE_ANON_KEY=$ANON_KEY"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+            echo "SUPABASE_TEST_EMAIL=qa-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}@example.invalid"
+            echo "SUPABASE_TEST_PASSWORD=LocalTest123!"
+          } >> "$GITHUB_ENV"
+      - name: Create isolated QA user
+        run: python scripts/create_qa_supabase_user.py
+      - name: Clear local service-role key from later steps
+        run: echo "SUPABASE_SERVICE_ROLE_KEY=" >> "$GITHUB_ENV"
+      - name: Run read-only k6 profile
+        id: k6
+        env:
+          K6_PROFILE: ${{ inputs.profile || 'smoke' }}
+          K6_P95_TARGET_MS: ${{ inputs.p95_target_ms || '500' }}
+          K6_FAILURE_RATE_TARGET: ${{ inputs.failure_rate_target || '0.01' }}
+        run: |
+          export K6_SUPABASE_URL="$SUPABASE_URL"
+          export K6_SUPABASE_PUBLISHABLE_KEY="$SUPABASE_ANON_KEY"
+          export K6_TEST_EMAIL="$SUPABASE_TEST_EMAIL"
+          export K6_TEST_PASSWORD="$SUPABASE_TEST_PASSWORD"
+          docker run --rm --network host \
+            -v "$GITHUB_WORKSPACE:/work:rw" \
+            -e K6_SUPABASE_URL \
+            -e K6_SUPABASE_PUBLISHABLE_KEY \
+            -e K6_TEST_EMAIL \
+            -e K6_TEST_PASSWORD \
+            -e K6_PROFILE \
+            -e K6_P95_TARGET_MS \
+            -e K6_FAILURE_RATE_TARGET \
+            grafana/k6:0.54.0 run \
+            --summary-export=/work/artifacts/qa/performance/k6-summary.json \
+            --out json=/work/artifacts/qa/performance/k6-output.json \
+            /work/tests/load/account-sync.k6.js
+      - name: Generate individual performance workbook, graphs, and summary
+        if: always()
+        env:
+          QA_ENVIRONMENT: ubuntu-latest / isolated local Supabase / read-only API workload
+          K6_PROFILE: ${{ inputs.profile || 'smoke' }}
+          K6_P95_TARGET_MS: ${{ inputs.p95_target_ms || '500' }}
+          K6_FAILURE_RATE_TARGET: ${{ inputs.failure_rate_target || '0.01' }}
+        run: |
+          if [ -f artifacts/qa/performance/k6-summary.json ]; then
+            python scripts/qa_reports.py performance \
+              --k6-summary artifacts/qa/performance/k6-summary.json \
+              --k6-output artifacts/qa/performance/k6-output.json \
+              --output-dir artifacts/qa/performance
+          else
+            python scripts/qa_reports.py performance --output-dir artifacts/qa/performance --status BLOCKED
+          fi
+          cat artifacts/qa/performance/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4.6.2
+        if: always()
+        with:
+          name: performance-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/qa/performance/
+          if-no-files-found: warn
+          retention-days: 30

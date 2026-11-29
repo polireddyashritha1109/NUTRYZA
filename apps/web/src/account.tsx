@@ -34,7 +34,7 @@ export function Account() {
     const { error } = await client.auth.signOut();
     setMessage(error?.message ?? "Signed out.");
   }
-  return <article><h2>Account</h2>{!client ? <p>Cloud accounts require a configured Supabase project. Profile, planning and logging are available locally.</p> :
+  return <article><h2>Account</h2>{!client ? <p>Configure Supabase before using Nutryza. Personal profile, planning, and food-log data are not stored on this device.</p> :
     user && mode !== "update" ? <><p>{user}</p><button onClick={() => void signOut()}>Sign out</button></> :
     <form onSubmit={submit} className="form-grid">
       {mode !== "update" && <label>Email<input type="email" required value={email} onChange={e => setEmail(e.target.value)} /></label>}

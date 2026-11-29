@@ -1,0 +1,58 @@
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
+from appium.webdriver.common.appiumby import AppiumBy
+
+
+class NutryzaWebPage:
+    def __init__(self, driver):
+        self.driver = driver
+
+    def navigate(self, section):
+        nav = self.driver.find_element(By.CSS_SELECTOR, 'nav[aria-label="Main navigation"]')
+        nav.find_element(By.XPATH, f".//button[normalize-space(.)='{section}']").click()
+        WebDriverWait(self.driver, 10).until(
+            EC.text_to_be_present_in_element((By.CSS_SELECTOR, "#main h1"), section)
+        )
+
+    def search_food(self, name):
+        search = self.driver.find_element(By.CSS_SELECTOR, 'input[type="search"]')
+        search.clear()
+        search.send_keys(name)
+        return WebDriverWait(self.driver, 20).until(lambda current: next(
+            (row for row in current.find_elements(By.CSS_SELECTOR, "ul.food-list .food-link")
+             if row.text.splitlines()[0].strip() == name),
+            False,
+        ))
+
+    def open_food(self, name):
+        self.search_food(name).click()
+        details = (By.CSS_SELECTOR, '[aria-label="Food details"]')
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(details))
+        return self.driver.find_element(By.CSS_SELECTOR, '[aria-label="Food details"]')
+
+    def close_food(self):
+        self.driver.find_element(By.CSS_SELECTOR, '[aria-label="Food details"] button').click()
+
+
+class NutryzaMobilePage:
+    def __init__(self, driver):
+        self.driver = driver
+
+    def select_tab(self, name):
+        self.driver.find_element(AppiumBy.ACCESSIBILITY_ID, f"tab-{name.lower()}").click()
+
+    def search_food(self, food):
+        search = self.driver.find_element(AppiumBy.ACCESSIBILITY_ID, "Search foods")
+        search.clear()
+        search.send_keys(food["name"])
+        self.driver.execute_script("mobile: hideKeyboard")
+        self.driver.find_element(AppiumBy.ACCESSIBILITY_ID, f"food-result-{food['id']}").click()
+
+    def food_details(self, food):
+        return WebDriverWait(self.driver, 20).until(EC.presence_of_element_located(
+            (AppiumBy.ACCESSIBILITY_ID, f"food-detail-{food['id']}")
+        ))
+
+    def close_food(self):
+        self.driver.find_element(AppiumBy.ACCESSIBILITY_ID, "food-back").click()
