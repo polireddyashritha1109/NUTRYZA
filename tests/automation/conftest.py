@@ -124,8 +124,10 @@ def authenticated_mobile_driver(mobile_driver):
     if "Supabase required" in driver.page_source:
         pytest.skip("[BLOCKED] Android build does not contain isolated Supabase configuration.")
     if not driver.find_elements(AppiumBy.ACCESSIBILITY_ID, "tab-foods"):
-        driver.find_element(AppiumBy.ACCESSIBILITY_ID, "Email").send_keys(email)
+        WebDriverWait(driver, 60).until(EC.visibility_of_element_located((AppiumBy.ACCESSIBILITY_ID, "Email"))).send_keys(email)
         driver.find_element(AppiumBy.ACCESSIBILITY_ID, "Password").send_keys(password)
+        if driver.is_keyboard_shown():
+            driver.hide_keyboard()
         driver.find_element(AppiumBy.ACCESSIBILITY_ID, "Sign in").click()
     WebDriverWait(driver, 90).until(EC.presence_of_element_located(
         (AppiumBy.ACCESSIBILITY_ID, "tab-foods")

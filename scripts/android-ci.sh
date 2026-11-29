@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p artifacts/qa/appium
-export EXPO_PUBLIC_SUPABASE_URL="$(printf '%s' "$SUPABASE_URL" | sed 's#127[.]0[.]0[.]1#10.0.2.2#')"
+export EXPO_PUBLIC_SUPABASE_URL="$SUPABASE_URL"
+adb reverse tcp:54321 tcp:54321
 export EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$SUPABASE_ANON_KEY"
 cd apps/mobile
 npx expo prebuild --platform android --no-install --non-interactive
@@ -24,7 +25,7 @@ export APPIUM_APP_PATH="$APK"
 export ANDROID_SERIAL=emulator-5554
 export QA_ARTIFACT_DIR=artifacts/qa/appium
 python -m pytest -vv tests/automation/test_appium_mobile.py \
-  --timeout=120 \
+  --maxfail=1 --tb=short --timeout=120 \
   --junitxml=artifacts/qa/appium/junit.xml || {
     adb logcat -d -t 1000 -s AndroidRuntime:E > artifacts/qa/appium/android-crash-log.txt
     exit 1
