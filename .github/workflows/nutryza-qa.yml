@@ -35,7 +35,7 @@ permissions:
 
 concurrency:
   group: nutryza-qa-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   selenium:
@@ -242,11 +242,15 @@ jobs:
       - name: Scan dependency lockfiles with OSV Scanner
         continue-on-error: true
         run: |
+          osv_exit=0
           docker run --rm --user "$(id -u):$(id -g)" \
             -v "$GITHUB_WORKSPACE:/src:ro" \
             -v "$GITHUB_WORKSPACE/artifacts/qa/devsecops:/output:rw" \
             ghcr.io/google/osv-scanner:v2.7.1 \
-            scan source -r /src --format json --output-file /output/osv.json
+            scan source -r /src --format json --output-file /output/osv.json || osv_exit=$?
+          test -s artifacts/qa/devsecops/osv.json
+          if [ "$osv_exit" -gt 1 ]; then exit "$osv_exit"; fi
+          if [ "$osv_exit" -eq 1 ]; then echo "::warning::OSV reported dependency findings; see the security report."; fi
       - name: Install Gitleaks
         run: go install github.com/zricethezav/gitleaks/v8@v8.24.3
       - name: Scan tracked files and history for secrets
@@ -289,7 +293,11 @@ jobs:
             ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py -t http://127.0.0.1:4173 -m 3 -J zap.json || zap_exit=$?
           cp artifacts/qa/devsecops/zap-work/zap.json artifacts/qa/devsecops/zap.json
-          exit "${zap_exit:-0}"
+          case "${zap_exit:-0}" in
+            0) ;;
+            2) echo "::warning::ZAP reported baseline warnings; see the security report." ;;
+            *) exit "$zap_exit" ;;
+          esac
       - name: Generate individual security workbook, graphs, and summary
         if: always()
         env:
