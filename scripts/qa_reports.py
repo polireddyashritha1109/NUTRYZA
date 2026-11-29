@@ -543,7 +543,14 @@ def k6_summary_data(path):
     if not path or not path.is_file():
         return {}
     data = read_json(path) or {}
-    return data.get("metrics", {}) if isinstance(data, dict) else {}
+    metrics = data.get("metrics", {}) if isinstance(data, dict) else {}
+    for metric in metrics.values():
+        if "values" not in metric:
+            values = dict(metric)
+            if "value" in values:
+                values["rate"] = values["value"]
+            metric["values"] = values
+    return metrics
 
 
 def k6_time_series(path):
@@ -600,13 +607,15 @@ def make_performance_report(summary_path, raw_path, output, metadata):
     total_requests = metric_value(metrics, "http_reqs", "count", 0)
     p95_target = float(metadata.get("p95_target_ms", os.environ.get("K6_P95_TARGET_MS", "500")))
     failure_target = float(metadata.get("failure_rate_target", os.environ.get("K6_FAILURE_RATE_TARGET", "0.01")))
-    executed = bool(metrics)
+    executed = total_requests > 0 and failed_rate is not None and duration.get("p(95)") is not None
     profile = metadata.get("profile", os.environ.get("K6_PROFILE", "not selected"))
     profile_targets = {"smoke": 1, "load": 100, "stress": 200, "spike": 100, "endurance": 100}
     target_vus = metadata.get("target_vus", os.environ.get("K6_TARGET_VUS", profile_targets.get(profile, "Not reported")))
     measured_peak_vus = max(time_series["Virtual users"], default=0)
     minimum_expected_vus = 1 if profile == "smoke" else 100 if profile in profile_targets else None
     run_duration_ms = (summary_data or {}).get("state", {}).get("testRunDurationMs")
+    if run_duration_ms is None and request_metrics.get("rate"):
+        run_duration_ms = 1000 * total_requests / request_metrics["rate"]
     threshold_failed = (
         failed_rate is not None and failed_rate >= failure_target
         or duration.get("p(95)") is not None and duration["p(95)"] >= p95_target

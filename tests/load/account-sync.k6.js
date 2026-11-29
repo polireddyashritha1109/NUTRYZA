@@ -46,6 +46,7 @@ function loadStages() {
 }
 
 export const options = {
+  summaryTrendStats: ["avg", "med", "p(90)", "p(95)", "p(99)", "max"],
   scenarios: {
     account_sync: {
       executor: "ramping-vus",

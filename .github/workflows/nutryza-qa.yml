@@ -173,35 +173,7 @@ jobs:
           profile: pixel_2
           emulator-options: -no-window -no-audio -no-boot-anim -camera-back none
           disable-animations: true
-          script: |
-            mkdir -p artifacts/qa/appium
-            export EXPO_PUBLIC_SUPABASE_URL="$(printf '%s' "$SUPABASE_URL" | sed 's#127[.]0[.]0[.]1#10.0.2.2#')"
-            export EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$SUPABASE_ANON_KEY"
-            cd apps/mobile
-            npx expo prebuild --platform android --no-install --non-interactive
-            cd android
-            ./gradlew assembleDebug
-            cd "$GITHUB_WORKSPACE"
-            APK="$GITHUB_WORKSPACE/apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk"
-            adb install -r "$APK"
-            adb shell pm path com.nutryza.app
-            npx appium driver install uiautomator2
-            npx appium --address 0.0.0.0 --port 4723 > artifacts/qa/appium/appium-server.log 2>&1 &
-            for attempt in $(seq 1 60); do
-              if curl --fail --silent http://127.0.0.1:4723/status > /dev/null; then break; fi
-              sleep 2
-            done
-            curl --fail --silent http://127.0.0.1:4723/status > /dev/null
-            export APPIUM_URL=http://127.0.0.1:4723
-            export APPIUM_APP_PATH="$APK"
-            export ANDROID_SERIAL=emulator-5554
-            export QA_ARTIFACT_DIR=artifacts/qa/appium
-            python -m pytest -vv tests/automation/test_appium_mobile.py \
-              --timeout=120 \
-              --junitxml=artifacts/qa/appium/junit.xml || {
-                adb logcat -d -t 1000 -s AndroidRuntime:E > artifacts/qa/appium/android-crash-log.txt
-                exit 1
-              }
+          script: bash scripts/android-ci.sh
       - name: Generate workbook, graphs, and job summary
         if: always()
         env:
@@ -310,10 +282,14 @@ jobs:
             sleep 2
           done
           curl --fail --silent http://127.0.0.1:4173 > /dev/null
-          docker run --rm --network host --user "$(id -u):$(id -g)" \
-            -v "$GITHUB_WORKSPACE/artifacts/qa/devsecops:/zap/wrk:rw" \
+          mkdir -p artifacts/qa/devsecops/zap-work
+          sudo chown 1000:1000 artifacts/qa/devsecops/zap-work
+          docker run --rm --network host \
+            -v "$GITHUB_WORKSPACE/artifacts/qa/devsecops/zap-work:/zap/wrk:rw" \
             ghcr.io/zaproxy/zaproxy:stable \
-            zap-baseline.py -t http://127.0.0.1:4173 -m 3 -J zap.json
+            zap-baseline.py -t http://127.0.0.1:4173 -m 3 -J zap.json || zap_exit=$?
+          cp artifacts/qa/devsecops/zap-work/zap.json artifacts/qa/devsecops/zap.json
+          exit "${zap_exit:-0}"
       - name: Generate individual security workbook, graphs, and summary
         if: always()
         env:
