@@ -130,7 +130,8 @@ def main():
             if not args.download:
                 parser.error(f"{path} missing. Run with --download.")
             temporary = path.with_suffix(".part")
-            urllib.request.urlretrieve(BASE + filename, temporary)
+            # BASE is the fixed HTTPS USDA data host.
+            urllib.request.urlretrieve(BASE + filename, temporary)  # nosec B310
             temporary.replace(path)
         with zipfile.ZipFile(path) as archive:
             reader = read_json if filename.endswith("json_2024-10-31.zip") else read_csv

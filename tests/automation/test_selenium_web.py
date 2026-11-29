@@ -1,7 +1,7 @@
 import pytest
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support.ui import Select, WebDriverWait
 
 from conftest import SELENIUM_FOODS
 from conftest import login_web
@@ -33,7 +33,7 @@ def test_catalogue_search_detail_and_calorie_value(web_driver, food):
         "return new Intl.NumberFormat(undefined, {maximumFractionDigits: 1}).format(arguments[0]) + ' kcal';",
         food["nutrients"]["energy"],
     )
-    calories = details.find_element_by_xpath(".//dt[normalize-space(.)='Calories']/following-sibling::dd[1]").text
+    calories = details.find_element(By.XPATH, ".//dt[normalize-space(.)='Calories']/following-sibling::dd[1]").text
     assert calories == expected
     page.close_food()
 
@@ -48,12 +48,14 @@ def test_invalid_profile_measurements_do_not_create_estimates(web_driver):
     navigate(driver, "Profile")
     for label, value in (("Age (19–78 years)", 18), ("Height (cm)", 170), ("Weight (kg)", 70)):
         set_input(driver, driver.find_element(By.XPATH, f"//label[contains(., '{label}')]/input"), value)
-    assert "Enter valid adult profile measurements" in driver.find_element(By.CSS_SELECTOR, "#main article").text
+    assert "Enter valid measurements for estimated adult energy needs." in driver.find_element(By.CSS_SELECTOR, "#main article").text
 
 
 def test_profile_preferences_and_disease_rule_show_safety_notice(web_driver):
     driver = web_driver
     navigate(driver, "Profile")
+    for label, value in (("Age (19–78 years)", 30), ("Height (cm)", 170), ("Weight (kg)", 70)):
+        set_input(driver, driver.find_element(By.XPATH, f"//label[contains(., '{label}')]/input"), value)
     allergy = driver.find_element(By.XPATH, "//label[contains(., 'Food allergies')]/input")
     set_input(driver, allergy, "peanuts")
     condition = driver.find_element(By.XPATH, "//label[contains(., 'Chronic kidney disease')]/input")
@@ -70,7 +72,9 @@ def test_catalogue_category_filter_and_empty_state(web_driver):
     driver = web_driver
     navigate(driver, "Food catalogue")
     category = driver.find_element(By.CSS_SELECTOR, "select")
-    category.find_elements(By.TAG_NAME, "option")[1].click()
+    Select(category).select_by_value("")
+    set_input(driver, driver.find_element(By.CSS_SELECTOR, 'input[type="search"]'), "")
+    Select(category).select_by_visible_text(SELENIUM_FOODS[0]["category"])
     assert driver.find_elements(By.CSS_SELECTOR, "ul.food-list .food-link")
     search = driver.find_element(By.CSS_SELECTOR, 'input[type="search"]')
     set_input(driver, search, "zzzz-no-such-food")
@@ -80,6 +84,8 @@ def test_catalogue_category_filter_and_empty_state(web_driver):
 def test_invalid_portion_is_rejected_before_logging(web_driver):
     driver = web_driver
     navigate(driver, "Food catalogue")
+    Select(driver.find_element(By.CSS_SELECTOR, "select")).select_by_value("")
+    set_input(driver, driver.find_element(By.CSS_SELECTOR, 'input[type="search"]'), "")
     food = SELENIUM_FOODS[0]
     set_input(driver, driver.find_element(By.CSS_SELECTOR, 'input[type="search"]'), food["name"])
     driver.find_element(By.CSS_SELECTOR, "ul.food-list .food-link").click()
@@ -91,6 +97,8 @@ def test_invalid_portion_is_rejected_before_logging(web_driver):
 def test_food_log_and_report_period_navigation(web_driver):
     driver = web_driver
     navigate(driver, "Food catalogue")
+    Select(driver.find_element(By.CSS_SELECTOR, "select")).select_by_value("")
+    set_input(driver, driver.find_element(By.CSS_SELECTOR, 'input[type="search"]'), "")
     food = SELENIUM_FOODS[0]
     set_input(driver, driver.find_element(By.CSS_SELECTOR, 'input[type="search"]'), food["name"])
     driver.find_element(By.CSS_SELECTOR, "ul.food-list .food-link").click()
@@ -106,7 +114,7 @@ def test_food_log_and_report_period_navigation(web_driver):
 def test_authentication_rejection_uses_local_stub(web_driver):
     driver = web_driver
     navigate(driver, "Settings")
-    driver.find_element_by_xpath("//button[normalize-space(.)='Sign out']").click()
+    driver.find_element(By.XPATH, "//button[normalize-space(.)='Sign out']").click()
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.CSS_SELECTOR, 'input[type="email"]')))
     driver.find_element(By.CSS_SELECTOR, 'input[type="email"]').send_keys("test@example.invalid")
     driver.find_element(By.CSS_SELECTOR, 'input[type="password"]').send_keys("not-a-real-password")

@@ -20,7 +20,7 @@ jobs:
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       SUPABASE_URL: ${{ vars.SUPABASE_URL }}
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v7.0.1
       - name: Verify deployment credentials and project
         id: target
         shell: bash
@@ -39,7 +39,7 @@ jobs:
             exit 1
           fi
           echo "project_ref=$project_ref" >> "$GITHUB_OUTPUT"
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@v3.2.0
         with:
           version: 2.67.0
       - name: Link verified Supabase project

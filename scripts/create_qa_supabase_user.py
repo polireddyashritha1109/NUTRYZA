@@ -12,8 +12,9 @@ def main():
     password = os.environ.get("SUPABASE_TEST_PASSWORD", "")
     if not all((url, service_key, email, password)):
         raise SystemExit("Local Supabase URL, service key, and dedicated test credentials are required.")
-    if urlparse(url).hostname not in ("localhost", "127.0.0.1", "::1"):
-        raise SystemExit("Refusing to create a test user outside a local Supabase instance.")
+    parsed_url = urlparse(url)
+    if parsed_url.scheme != "http" or parsed_url.hostname not in ("localhost", "127.0.0.1", "::1"):
+        raise SystemExit("Refusing to create a test user outside a local HTTP Supabase instance.")
 
     request = Request(
         f"{url}/auth/v1/admin/users",
@@ -26,7 +27,8 @@ def main():
         method="POST",
     )
     try:
-        with urlopen(request, timeout=15) as response:
+        # The URL is restricted to a loopback HTTP endpoint above.
+        with urlopen(request, timeout=15) as response:  # nosec B310
             if response.status not in (200, 201):
                 raise SystemExit(f"Local Supabase test-user creation returned HTTP {response.status}.")
     except HTTPError as error:

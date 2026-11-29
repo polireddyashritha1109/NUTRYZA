@@ -1,8 +1,22 @@
 import json
 
+import pytest
+from defusedxml.common import EntitiesForbidden
 from openpyxl import Workbook
 
 from scripts.qa_reports import junit_cases, k6_time_series, security_results, scenario_name, styled_sheet
+
+
+def test_junit_rejects_xml_entities(tmp_path):
+    report = tmp_path / "junit.xml"
+    report.write_text(
+        """<!DOCTYPE testcase [<!ENTITY external "unexpected">]>
+        <testsuite><testcase name="&external;" /></testsuite>""",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(EntitiesForbidden):
+        junit_cases(report)
 
 
 def test_junit_groups_parameter_data_under_one_distinct_scenario(tmp_path):

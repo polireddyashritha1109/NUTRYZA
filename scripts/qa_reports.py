@@ -2,12 +2,12 @@ import argparse
 import json
 import os
 import re
-import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
 import matplotlib
+from defusedxml import ElementTree as ET
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -595,7 +595,7 @@ def make_performance_report(summary_path, raw_path, output, metadata):
     summary_data = read_json(summary_path) if summary_path and summary_path.is_file() else {}
     time_series = k6_time_series(raw_path)
     duration = metrics.get("http_req_duration", {}).get("values", {})
-    requests = metrics.get("http_reqs", {}).get("values", {})
+    request_metrics = metrics.get("http_reqs", {}).get("values", {})
     failed_rate = metric_value(metrics, "http_req_failed", "rate")
     total_requests = metric_value(metrics, "http_reqs", "count", 0)
     p95_target = float(metadata.get("p95_target_ms", os.environ.get("K6_P95_TARGET_MS", "500")))
@@ -638,7 +638,7 @@ def make_performance_report(summary_path, raw_path, output, metadata):
         ("Measured peak VUs", measured_peak_vus or "Not run"),
         ("Run duration (seconds)", round(run_duration_ms / 1000, 3) if run_duration_ms else "Not reported"),
         ("Total requests", total_requests or "Not run"),
-        ("Requests per second", requests.get("rate", "Not run")),
+        ("Requests per second", request_metrics.get("rate", "Not run")),
         ("Average response time (ms)", duration.get("avg", "Not run")),
         ("Median response time (ms)", duration.get("med", "Not run")),
         ("P90 response time (ms)", duration.get("p(90)", "Not run")),
@@ -669,7 +669,7 @@ def make_performance_report(summary_path, raw_path, output, metadata):
     styled_sheet(book.create_sheet("Endpoint Inventory"), ["Service", "Endpoint", "Purpose"], endpoint_rows)
     styled_sheet(book.create_sheet("Request Metrics"), ["Metric", "Value", "Unit"], [
         ("Total requests", total_requests or "Not run", "requests"),
-        ("Request rate", requests.get("rate", "Not run"), "requests/s"),
+        ("Request rate", request_metrics.get("rate", "Not run"), "requests/s"),
         ("HTTP failure rate", failed_rate if failed_rate is not None else "Not run", "ratio"),
         ("Timeout rate", metric_value(metrics, "request_timeouts", "rate", "Not run"), "ratio"),
         ("Timeout count", metric_value(metrics, "request_timeouts", "fails", "Not run"), "requests"),
@@ -718,7 +718,7 @@ def make_performance_report(summary_path, raw_path, output, metadata):
         f"- **Measured peak VUs:** {measured_peak_vus or 'Not run'}",
         f"- **Run duration (seconds):** {round(run_duration_ms / 1000, 3) if run_duration_ms else 'Not reported'}",
         f"- **Total requests:** {total_requests or 'Not run'}",
-        f"- **Requests/s:** {requests.get('rate', 'Not run')}",
+        f"- **Requests/s:** {request_metrics.get('rate', 'Not run')}",
         f"- **Average / median / P90 / P95 / P99 (ms):** {duration.get('avg', 'Not run')} / {duration.get('med', 'Not run')} / {duration.get('p(90)', 'Not run')} / {duration.get('p(95)', 'Not run')} / {duration.get('p(99)', 'Not run')}",
         f"- **HTTP failure rate:** {failed_rate if failed_rate is not None else 'Not run'}",
         f"- **Timeout rate:** {metric_value(metrics, 'request_timeouts', 'rate', 'Not run')}",
@@ -762,11 +762,14 @@ def main():
     parser.add_argument("--k6-output", type=Path)
     parser.add_argument("--metadata", type=Path)
     parser.add_argument("--status", choices=("PASS", "FAIL", "BLOCKED", "SKIPPED", "NOT RUN"))
+    parser.add_argument("--blocker")
     args = parser.parse_args()
 
     metadata = json.loads(args.metadata.read_text(encoding="utf-8")) if args.metadata and args.metadata.is_file() else {}
     if args.status:
         metadata["status"] = args.status
+    if args.blocker:
+        metadata["blockers"] = args.blocker
     metadata.setdefault("environment", os.environ.get("QA_ENVIRONMENT", "GitHub Actions" if os.environ.get("GITHUB_ACTIONS") else "Local"))
     if args.suite in ("selenium", "appium"):
         if args.suite == "selenium":
