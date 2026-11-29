@@ -1,5 +1,6 @@
 import pytest
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select, WebDriverWait
 
@@ -13,8 +14,12 @@ def navigate(driver, section):
 
 
 def set_input(driver, element, value):
-    element.clear()
-    element.send_keys(str(value))
+    if str(value):
+        element.clear()
+        element.send_keys(str(value))
+    else:
+        element.click()
+        element.send_keys(Keys.CONTROL, "a", Keys.BACKSPACE)
 
 
 @pytest.fixture(autouse=True)
@@ -75,10 +80,15 @@ def test_catalogue_category_filter_and_empty_state(web_driver):
     Select(category).select_by_value("")
     set_input(driver, driver.find_element(By.CSS_SELECTOR, 'input[type="search"]'), "")
     Select(category).select_by_visible_text(SELENIUM_FOODS[0]["category"])
-    assert driver.find_elements(By.CSS_SELECTOR, "ul.food-list .food-link")
+    food_links = WebDriverWait(driver, 10).until(
+        lambda current: current.find_elements(By.CSS_SELECTOR, "ul.food-list .food-link")
+    )
+    assert food_links
     search = driver.find_element(By.CSS_SELECTOR, 'input[type="search"]')
     set_input(driver, search, "zzzz-no-such-food")
-    assert "Try another food name or category." in driver.find_element(By.CSS_SELECTOR, "#main article").text
+    WebDriverWait(driver, 10).until(
+        EC.text_to_be_present_in_element((By.CSS_SELECTOR, "#main article"), "Try another food name or category.")
+    )
 
 
 def test_invalid_portion_is_rejected_before_logging(web_driver):

@@ -175,7 +175,7 @@ jobs:
           disable-animations: true
           script: |
             mkdir -p artifacts/qa/appium
-            export EXPO_PUBLIC_SUPABASE_URL="${SUPABASE_URL/127.0.0.1/10.0.2.2}"
+            export EXPO_PUBLIC_SUPABASE_URL="$(printf '%s' "$SUPABASE_URL" | sed 's#127[.]0[.]0[.]1#10.0.2.2#')"
             export EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$SUPABASE_ANON_KEY"
             cd apps/mobile
             npx expo prebuild --platform android --non-interactive
