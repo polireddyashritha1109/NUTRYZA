@@ -87,8 +87,9 @@ function App() {
   if (!accountSession.ready) return <div className="shell"><main id="main"><p role="status">Connecting to Supabase…</p></main></div>;
   if (accountSession.error) return <div className="shell"><main id="main"><header><p>YOUR NUTRITION WORKSPACE</p><h1>Account session unavailable</h1></header>
     <p role="alert">{accountSession.error}</p><Account /></main></div>;
-  if (!accountSession.userId) return <div className="shell"><main id="main"><header><p>YOUR NUTRITION WORKSPACE</p><h1>Sign in to Nutryza</h1></header>
-    <p>Sign in or create an account to use Nutryza. Personal data is stored in Supabase, not in browser storage.</p><Account /></main></div>;
+  if (!accountSession.userId) return <main id="main" className="auth-page"><div className="auth-panel">
+    <div className="auth-brand"><span aria-hidden="true">✳</span> Nutryza</div>
+    <Account standalone /></div></main>;
   if (syncStatus.status === "error") return <div className="shell"><main id="main"><header><p>YOUR NUTRITION WORKSPACE</p><h1>Supabase connection error</h1></header>
     <p role="alert">{syncStatus.error}</p><p>Personal data is unavailable until Supabase sync succeeds.</p><Account /></main></div>;
   if (cloudOwnerId !== accountSession.userId || syncStatus.status !== "live") {
