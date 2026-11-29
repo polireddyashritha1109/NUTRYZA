@@ -178,7 +178,7 @@ jobs:
             export EXPO_PUBLIC_SUPABASE_URL="$(printf '%s' "$SUPABASE_URL" | sed 's#127[.]0[.]0[.]1#10.0.2.2#')"
             export EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$SUPABASE_ANON_KEY"
             cd apps/mobile
-            npx expo prebuild --platform android --non-interactive
+            npx expo prebuild --platform android --no-install --non-interactive
             cd android
             ./gradlew assembleDebug
             cd "$GITHUB_WORKSPACE"
@@ -298,7 +298,7 @@ jobs:
         continue-on-error: true
         run: |
           cd apps/mobile
-          npx expo prebuild --platform android --non-interactive
+          npx expo prebuild --platform android --no-install --non-interactive
           cd "$GITHUB_WORKSPACE"
           python scripts/mobile_security.py
       - name: Scan local web app with OWASP ZAP baseline
