@@ -23,7 +23,7 @@ export function Account() {
         : mode === "reset" ? await client.auth.resetPasswordForEmail(email, { redirectTo: location.origin })
         : mode === "update" ? await client.auth.updateUser({ password })
         : await client.auth.signInWithPassword({ email, password });
-      setMessage(response.error?.message ?? ({ register: "Check your email to confirm registration.",
+      setMessage(response.error?.message ?? ({ register: (response.data && "session" in response.data && response.data.session) ? "Account created." : "Check your email to confirm registration.",
         reset: "Check your email for the reset link.", update: "Password updated.", login: "Signed in." }[mode] ?? ""));
       if (!response.error && mode === "update") setMode("login");
       setPassword("");
@@ -38,7 +38,7 @@ export function Account() {
     user && mode !== "update" ? <><p>{user}</p><button onClick={() => void signOut()}>Sign out</button></> :
     <form onSubmit={submit} className="form-grid">
       {mode !== "update" && <label>Email<input type="email" required value={email} onChange={e => setEmail(e.target.value)} /></label>}
-      {mode !== "reset" && <label>Password<input type="password" minLength={mode === "login" ? undefined : 8} required value={password} onChange={e => setPassword(e.target.value)} /></label>}
+      {mode !== "reset" && <label>Password<input type="password" required value={password} onChange={e => setPassword(e.target.value)} /></label>}
       <button type="submit">{{ login: "Sign in", register: "Register", reset: "Send reset link", update: "Save new password" }[mode]}</button>
       {mode !== "update" && <div className="toolbar">{[["login", "Sign in"], ["register", "Register"], ["reset", "Reset password"]].filter(([value]) => value !== mode).map(([value, label]) =>
         <button key={value} type="button" className="secondary" onClick={() => { setMode(value); setMessage(""); }}>{label}</button>)}</div>}

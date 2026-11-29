@@ -235,10 +235,6 @@ export default function App() {
   async function submitAccountAction() {
     if (!authClient) return;
     if (accountMode === "register" || accountMode === "update") {
-      if (accountPassword.length < 8) {
-        setAccountMessage("Use a password with at least 8 characters.");
-        return;
-      }
       if (accountPassword !== confirmPassword) {
         setAccountMessage("The passwords do not match.");
         return;
@@ -257,7 +253,7 @@ export default function App() {
             : await authClient.auth.signInWithPassword({ email: accountEmail.trim(), password: accountPassword });
       if (response.error) setAccountMessage(response.error.message);
       else {
-        setAccountMessage(accountMode === "register" ? "Check your email to confirm registration."
+        setAccountMessage(accountMode === "register" ? ((response.data as {session?: unknown})?.session ? "Account created." : "Check your email to confirm registration.")
           : accountMode === "reset" ? "Check your email for a password reset link."
             : accountMode === "update" ? "Password updated." : "Signed in.");
         if (accountMode === "update") setAccountMode("login");
@@ -605,7 +601,7 @@ export default function App() {
               {accountMode === "update" && (
                 <View style={styles.card}>
                   <Text style={styles.sectionTitle}>Set a new password</Text>
-                  <TextInput accessibilityLabel="New password" style={styles.input} secureTextEntry value={accountPassword} onChangeText={setAccountPassword} placeholder="At least 8 characters" />
+                  <TextInput accessibilityLabel="New password" style={styles.input} secureTextEntry value={accountPassword} onChangeText={setAccountPassword} placeholder="New password" />
                   <TextInput accessibilityLabel="Confirm new password" style={styles.input} secureTextEntry value={confirmPassword} onChangeText={setConfirmPassword} placeholder="Confirm password" />
                   <Action title="Save password" disabled={accountBusy} onPress={() => void submitAccountAction()} />
                   <Action title="Cancel" secondary disabled={accountBusy} onPress={() => { setAccountMode("login"); setAccountPassword(""); setConfirmPassword(""); }} />
