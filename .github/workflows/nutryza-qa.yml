@@ -280,7 +280,10 @@ jobs:
       - name: Scan local web app with OWASP ZAP baseline
         continue-on-error: true
         run: |
-          npm -w @nutryza/web run dev -- --host 0.0.0.0 --port 4173 > /tmp/nutryza-zap-web.log 2>&1 &
+          export VITE_SUPABASE_URL=http://127.0.0.1:54321
+          export VITE_SUPABASE_PUBLISHABLE_KEY=local-scan
+          npm run build
+          npm -w @nutryza/web run preview -- --host 127.0.0.1 --port 4173 > /tmp/nutryza-zap-web.log 2>&1 &
           for attempt in $(seq 1 60); do
             if curl --fail --silent http://127.0.0.1:4173 > /dev/null; then break; fi
             sleep 2
