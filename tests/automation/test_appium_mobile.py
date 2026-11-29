@@ -49,7 +49,7 @@ def test_native_navigation_and_cloud_data_source(authenticated_mobile_driver):
     driver = authenticated_mobile_driver
     for tab in ("Today", "Foods", "Planner", "Profile", "Account"):
         select_tab(driver, tab)
-    assert "Data source: Supabase" in driver.page_source
+    assert WebDriverWait(driver, 30).until(lambda current: "Data source: Supabase" in current.page_source)
 
 
 def test_profile_estimate_validation_and_persistence(authenticated_mobile_driver):

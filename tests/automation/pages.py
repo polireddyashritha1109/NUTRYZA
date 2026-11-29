@@ -1,4 +1,4 @@
-from selenium.common.exceptions import WebDriverException
+from selenium.common.exceptions import StaleElementReferenceException, WebDriverException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -49,22 +49,19 @@ class NutryzaMobilePage:
             self.last_note = str(exc)
 
     def find_accessible(self, label, timeout=15):
-        try:
-            return WebDriverWait(self.driver, min(5, timeout)).until(
-                EC.presence_of_element_located((AppiumBy.ACCESSIBILITY_ID, label))
-            )
-        except WebDriverException as exc:
-            self.last_note = str(exc)
-        try:
-            self.driver.find_element(
-                AppiumBy.ANDROID_UIAUTOMATOR,
-                f'new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().description("{label}"))',
-            )
-        except WebDriverException as exc:
-            self.last_note = str(exc)
-        return WebDriverWait(self.driver, timeout).until(
-            EC.presence_of_element_located((AppiumBy.ACCESSIBILITY_ID, label))
-        )
+        locator = (AppiumBy.ACCESSIBILITY_ID, label)
+        def locate_or_scroll(driver):
+            for element in driver.find_elements(*locator):
+                if element.is_displayed():
+                    return element
+            size = driver.get_window_size()
+            driver.execute_script("mobile: scrollGesture", {
+                "left": int(size["width"] * .15), "top": int(size["height"] * .3),
+                "width": int(size["width"] * .7), "height": int(size["height"] * .5),
+                "direction": "down", "percent": .7,
+            })
+            return False
+        return WebDriverWait(self.driver, timeout, ignored_exceptions=(StaleElementReferenceException,)).until(locate_or_scroll)
 
     def select_tab(self, name):
         WebDriverWait(self.driver, 15).until(
@@ -90,7 +87,7 @@ class NutryzaMobilePage:
                 driver.execute_script("mobile: clickGesture", {"elementId": rows[0].id})
             return False
 
-        WebDriverWait(self.driver, 15).until(open_result)
+        WebDriverWait(self.driver, 15, ignored_exceptions=(StaleElementReferenceException,)).until(open_result)
 
     def food_details(self, food):
         return WebDriverWait(self.driver, 20).until(EC.presence_of_element_located(
