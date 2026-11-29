@@ -19,20 +19,27 @@ def number_text(value):
 def test_catalogue_search_detail_and_nutrition_value(authenticated_mobile_driver, food):
     driver = authenticated_mobile_driver
     page = NutryzaMobilePage(driver)
-    page.select_tab("Foods")
+    if driver.find_elements(AppiumBy.ACCESSIBILITY_ID, "food-back"):
+        page.close_food()
+    if not driver.find_elements(AppiumBy.ACCESSIBILITY_ID, "Search foods"):
+        page.select_tab("Foods")
     page.search_food(food)
     detail = page.food_details(food)
     assert detail is not None
     expected = f"{number_text(food['nutrients']['energy'])} kcal"
-    assert expected in driver.page_source
+    energy_text = WebDriverWait(driver, 10).until(
+        EC.presence_of_element_located((AppiumBy.ACCESSIBILITY_ID, "nutrient-energy"))
+    ).text
+    assert expected in energy_text
     page.close_food()
 
 
 def test_authentication_gate_hides_personal_tabs(mobile_driver):
     driver = mobile_driver
+    page = NutryzaMobilePage(driver)
     if driver.find_elements(AppiumBy.ACCESSIBILITY_ID, "tab-foods"):
         select_tab(driver, "Account")
-        driver.find_element(AppiumBy.ACCESSIBILITY_ID, "Sign out").click()
+        page.find_accessible("Sign out").click()
         WebDriverWait(driver, 20).until(lambda current: not current.find_elements(AppiumBy.ACCESSIBILITY_ID, "tab-foods"))
     assert not driver.find_elements(AppiumBy.ACCESSIBILITY_ID, "tab-foods")
     assert "Sign in to Nutryza" in driver.page_source or "Supabase required" in driver.page_source
@@ -47,24 +54,38 @@ def test_native_navigation_and_cloud_data_source(authenticated_mobile_driver):
 
 def test_profile_estimate_validation_and_persistence(authenticated_mobile_driver):
     driver = authenticated_mobile_driver
+    page = NutryzaMobilePage(driver)
     select_tab(driver, "Profile")
-    age = driver.find_element(AppiumBy.ACCESSIBILITY_ID, "Age (19–78 years)")
+    age = page.find_accessible("Age (19–78 years)")
+    age.clear()
     age.send_keys("30")
-    height = driver.find_element(AppiumBy.ACCESSIBILITY_ID, "Height (cm)")
+    height = page.find_accessible("Height (cm)")
+    height.clear()
     height.send_keys("170")
-    weight = driver.find_element(AppiumBy.ACCESSIBILITY_ID, "Weight (kg)")
+    weight = page.find_accessible("Weight (kg)")
+    weight.clear()
     weight.send_keys("70")
-    assert "Estimated maintenance" in driver.page_source
+    page.hide_keyboard()
+    assert WebDriverWait(driver, 10).until(
+        lambda current: current.find_elements(AppiumBy.XPATH, "//*[contains(@text, 'Estimated maintenance')]")
+    )
     select_tab(driver, "Foods")
     select_tab(driver, "Profile")
-    assert "Estimated maintenance" in driver.page_source
+    assert WebDriverWait(driver, 10).until(
+        lambda current: current.find_elements(AppiumBy.XPATH, "//*[contains(@text, 'Estimated maintenance')]")
+    )
 
 
 def test_planner_pauses_for_allergy_information(authenticated_mobile_driver):
     driver = authenticated_mobile_driver
+    page = NutryzaMobilePage(driver)
     select_tab(driver, "Profile")
-    allergy = driver.find_element(AppiumBy.ACCESSIBILITY_ID, "Allergies (comma-separated)")
+    allergy = page.find_accessible("Allergies (comma-separated)")
+    allergy.clear()
     allergy.send_keys("peanuts")
+    page.hide_keyboard()
     select_tab(driver, "Planner")
-    driver.find_element(AppiumBy.ACCESSIBILITY_ID, "planner-generate-day").click()
-    assert "Automated plans are paused" in driver.page_source
+    page.find_accessible("planner-generate-day").click()
+    assert WebDriverWait(driver, 10).until(
+        lambda current: current.find_elements(AppiumBy.XPATH, "//*[contains(@text, 'Automated plans are paused')]")
+    )

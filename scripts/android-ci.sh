@@ -38,9 +38,10 @@ export APPIUM_URL=http://127.0.0.1:4723
 export APPIUM_APP_PATH="$APK"
 export ANDROID_SERIAL=emulator-5554
 export QA_ARTIFACT_DIR=artifacts/qa/appium
+adb shell settings put secure autofill_service null || true
 python -m pytest -vv tests/automation/test_appium_mobile.py \
   --maxfail=1 --tb=short --timeout=120 \
   --junitxml=artifacts/qa/appium/junit.xml || {
-    adb logcat -d -t 1000 -s AndroidRuntime:E > artifacts/qa/appium/android-crash-log.txt
+    adb logcat -d -t 1000 ReactNativeJS:V AndroidRuntime:E *:S > artifacts/qa/appium/android-crash-log.txt
     exit 1
   }

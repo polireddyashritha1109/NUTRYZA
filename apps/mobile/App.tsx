@@ -342,11 +342,6 @@ export default function App() {
           </Pressable>
         ))}
       </View>
-      {!session ? <View style={styles.card}>
-        <Text style={styles.sectionTitle}>Sign in to Nutryza</Text>
-        <Text style={styles.body}>Sign in to access your profile, food log, favourites, and saved plans.</Text>
-        {authError ? <Text accessibilityRole="alert" style={styles.error}>{authError}</Text> : null}
-      </View> : null}
       {userId && (syncOwnerId !== userId || sync.status !== "live") ? (
         <View style={styles.card}>
           <ActivityIndicator color="#24634f" />
@@ -584,6 +579,7 @@ export default function App() {
                 <Text style={styles.body}>{session.user.email}</Text>
                 <Text style={styles.caption}>Data source: {sync.status === "live" ? "Supabase" : sync.status === "syncing" || sync.status === "connecting" ? "Connecting to Supabase" : "Unavailable"}</Text>
                 {sync.error ? <Text accessibilityRole="alert" style={styles.error}>{sync.error}</Text> : null}
+                <Action title="Sign out" secondary disabled={accountBusy} onPress={() => void signOut()} />
                 <Text style={styles.caption}>Your profile, food log, favourites, and saved plans are stored in Supabase.</Text>
                 <View style={styles.field}>
                   <Text style={styles.label}>Display name</Text>
@@ -596,7 +592,6 @@ export default function App() {
                 </View>
                 <Action title="Request email change" secondary disabled={accountBusy} onPress={() => void requestEmailChange()} />
                 <Action title="Change password" secondary disabled={accountBusy} onPress={() => { setAccountMode("update"); setAccountMessage(""); }} />
-                <Action title="Sign out" secondary disabled={accountBusy} onPress={() => void signOut()} />
               </View>
               {accountMode === "update" && (
                 <View style={styles.card}>
@@ -610,16 +605,17 @@ export default function App() {
             </>
           ) : (
             <View style={styles.card}>
-              <Text style={styles.sectionTitle}>{accountMode === "register" ? "Create your account" : accountMode === "reset" ? "Reset password" : "Sign in"}</Text>
+              <Text style={styles.sectionTitle}>{accountMode === "register" ? "Create your account" : accountMode === "reset" ? "Reset password" : "Sign in to Nutryza"}</Text>
               <Text style={styles.body}>Sign in to access Nutryza. Personal data is stored in Supabase and is not saved locally.</Text>
+              {authError ? <Text accessibilityRole="alert" style={styles.error}>{authError}</Text> : null}
               <View style={styles.field}>
                 <Text style={styles.label}>Email</Text>
-                <TextInput accessibilityLabel="Email" style={styles.input} autoCapitalize="none" autoComplete="email" keyboardType="email-address" value={accountEmail} onChangeText={setAccountEmail} />
+                <TextInput accessibilityLabel="Email" style={styles.input} autoCapitalize="none" autoComplete="email" autoCorrect={false} importantForAutofill="no" keyboardType="email-address" value={accountEmail} onChangeText={setAccountEmail} />
               </View>
               {accountMode !== "reset" && (
                 <View style={styles.field}>
                   <Text style={styles.label}>{accountMode === "update" ? "New password" : "Password"}</Text>
-                  <TextInput accessibilityLabel="Password" style={styles.input} secureTextEntry autoComplete={accountMode === "login" ? "password" : "new-password"} value={accountPassword} onChangeText={setAccountPassword} />
+                  <TextInput accessibilityLabel="Password" style={styles.input} secureTextEntry autoComplete={accountMode === "login" ? "password" : "new-password"} autoCorrect={false} importantForAutofill="no" returnKeyType="go" onSubmitEditing={() => void submitAccountAction()} value={accountPassword} onChangeText={setAccountPassword} />
                 </View>
               )}
               {(accountMode === "register" || accountMode === "update") && (
@@ -640,7 +636,7 @@ export default function App() {
               </View>
             </View>
           )}
-          {accountMessage ? <Text accessibilityRole="alert" style={styles.notice}>{accountMessage}</Text> : null}
+          {accountMessage ? <Text testID="account-message" accessibilityLabel="account-message" accessibilityRole="alert" style={styles.notice}>{accountMessage}</Text> : null}
         </ScrollView>
       )}
       </>}

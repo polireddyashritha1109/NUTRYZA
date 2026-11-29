@@ -103,8 +103,12 @@ def mobile_driver(request):
     options.auto_grant_permissions = True
     options.no_reset = False
     options.new_command_timeout = 120
+    options.set_capability("appium:settings[waitForIdleTimeout]", 0)
     driver = appium_webdriver.Remote(server_url, options=options)
     driver.implicitly_wait(0)
+    device = os.environ.get("ANDROID_SERIAL", "emulator-5554")
+    for port in ("54321", "8081"):
+        subprocess.run(["adb", "-s", device, "reverse", f"tcp:{port}", f"tcp:{port}"], check=False)
     request.config._nutryza_mobile_driver = driver
     yield driver
     driver.quit()
@@ -117,21 +121,73 @@ def authenticated_mobile_driver(mobile_driver):
     if not email or not password:
         pytest.skip("[BLOCKED] Dedicated Supabase test-account credentials are unavailable.")
     from appium.webdriver.common.appiumby import AppiumBy
+    from selenium.common.exceptions import WebDriverException
     from selenium.webdriver.support import expected_conditions as EC
     from selenium.webdriver.support.ui import WebDriverWait
 
     driver = mobile_driver
+    if driver.find_elements(AppiumBy.ACCESSIBILITY_ID, "tab-foods"):
+        WebDriverWait(driver, 30).until(
+            lambda current: not current.find_elements(AppiumBy.XPATH, "//*[contains(@text, 'Loading your data')]")
+        )
+        return driver
+
     if "Supabase required" in driver.page_source:
         pytest.skip("[BLOCKED] Android build does not contain isolated Supabase configuration.")
-    if not driver.find_elements(AppiumBy.ACCESSIBILITY_ID, "tab-foods"):
-        WebDriverWait(driver, 60).until(EC.visibility_of_element_located((AppiumBy.ACCESSIBILITY_ID, "Email"))).send_keys(email)
-        driver.find_element(AppiumBy.ACCESSIBILITY_ID, "Password").send_keys(password)
-        if driver.is_keyboard_shown():
+
+    def dismiss_keyboard():
+        try:
+            driver.execute_script("mobile: hideKeyboard")
+        except WebDriverException:
+            pass
+        try:
             driver.hide_keyboard()
+        except WebDriverException:
+            pass
+
+    if not driver.find_elements(AppiumBy.ACCESSIBILITY_ID, "tab-foods"):
+        email_input = WebDriverWait(driver, 60).until(EC.visibility_of_element_located((AppiumBy.ACCESSIBILITY_ID, "Email")))
+        email_input.click()
+        email_input.clear()
+        email_input.send_keys(email)
+        password_input = driver.find_element(AppiumBy.ACCESSIBILITY_ID, "Password")
+        password_input.click()
+        password_input.clear()
+        password_input.send_keys(password)
+        dismiss_keyboard()
+        try:
+            driver.find_element(
+                AppiumBy.ANDROID_UIAUTOMATOR,
+                'new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().description("Sign in"))',
+            )
+        except WebDriverException:
+            pass
         driver.find_element(AppiumBy.ACCESSIBILITY_ID, "Sign in").click()
-    WebDriverWait(driver, 90).until(EC.presence_of_element_located(
+
+    deadline = time.monotonic() + 90
+    next_retry = time.monotonic() + 10
+    while time.monotonic() < deadline:
+        if driver.find_elements(AppiumBy.ACCESSIBILITY_ID, "tab-foods"):
+            break
+        messages = driver.find_elements(AppiumBy.ACCESSIBILITY_ID, "account-message")
+        if messages:
+            msg = messages[0].text.strip()
+            if msg and "Signed in" not in msg:
+                raise RuntimeError(f"Mobile sign-in failed: {msg}")
+        if time.monotonic() >= next_retry:
+            sign_in_buttons = driver.find_elements(AppiumBy.ACCESSIBILITY_ID, "Sign in")
+            if sign_in_buttons:
+                dismiss_keyboard()
+                sign_in_buttons[0].click()
+            next_retry = time.monotonic() + 10
+        time.sleep(0.5)
+
+    WebDriverWait(driver, 15).until(EC.presence_of_element_located(
         (AppiumBy.ACCESSIBILITY_ID, "tab-foods")
     ))
+    WebDriverWait(driver, 30).until(
+        lambda current: not current.find_elements(AppiumBy.XPATH, "//*[contains(@text, 'Loading your data')]")
+    )
     return driver
 
 
@@ -139,14 +195,13 @@ def authenticated_mobile_driver(mobile_driver):
 def pytest_runtest_makereport(item, call):
     outcome = yield
     report = outcome.get_result()
-    if report.when != "call":
-        return
-    report.user_properties.extend([
-        ("test_id", hashlib.sha256(item.nodeid.encode("utf-8")).hexdigest()[:12]),
-        ("category", test_category(item.originalname or item.name)),
-        ("timestamp", datetime.now(timezone.utc).isoformat()),
-    ])
-    if not report.failed:
+    if report.when == "call":
+        report.user_properties.extend([
+            ("test_id", hashlib.sha256(item.nodeid.encode("utf-8")).hexdigest()[:12]),
+            ("category", test_category(item.originalname or item.name)),
+            ("timestamp", datetime.now(timezone.utc).isoformat()),
+        ])
+    if not report.failed or report.when not in ("setup", "call"):
         return
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
     driver = item.funcargs.get("web_driver") or item.funcargs.get("mobile_driver")
