@@ -268,7 +268,7 @@ jobs:
         continue-on-error: true
         run: python -m pip_audit --format json --output artifacts/qa/devsecops/pip-audit.json
       - name: Install Gitleaks
-        run: go install github.com/gitleaks/gitleaks/v8@v8.24.3
+        run: go install github.com/zricethezav/gitleaks/v8@v8.24.3
       - name: Scan tracked files and history for secrets
         continue-on-error: true
         run: |

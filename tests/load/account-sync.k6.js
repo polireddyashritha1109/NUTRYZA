@@ -58,7 +58,7 @@ export const options = {
     http_req_failed: [`rate<${failureTarget}`],
     http_req_duration: [`p(95)<${p95TargetMs}`],
     request_timeouts: ["rate<0.01"],
-    vus: [`max>=${minimumExpectedVus}`],
+    vus: [`value>=${minimumExpectedVus}`],
   },
 };
 
