@@ -13,13 +13,27 @@ APK="$GITHUB_WORKSPACE/apps/mobile/android/app/build/outputs/apk/debug/app-debug
 adb install -r "$APK"
 adb shell pm path com.nutryza.app
 adb reverse tcp:8081 tcp:8081
+if ! npx appium driver list --installed --json 2>/dev/null | grep -q '"uiautomator2"'; then
+  npx appium driver install uiautomator2
+fi
 (cd apps/mobile && CI=1 npx expo start --localhost --port 8081) > artifacts/qa/appium/metro.log 2>&1 &
 npx appium --address 0.0.0.0 --port 4723 > artifacts/qa/appium/appium-server.log 2>&1 &
+for attempt in $(seq 1 60); do
+  if curl --fail --silent http://127.0.0.1:8081/status > /dev/null; then break; fi
+  sleep 2
+done
+if ! curl --fail --silent http://127.0.0.1:8081/status > /dev/null; then
+  tail -n 100 artifacts/qa/appium/metro.log || true
+  exit 1
+fi
 for attempt in $(seq 1 60); do
   if curl --fail --silent http://127.0.0.1:4723/status > /dev/null; then break; fi
   sleep 2
 done
-curl --fail --silent http://127.0.0.1:4723/status > /dev/null
+if ! curl --fail --silent http://127.0.0.1:4723/status > /dev/null; then
+  tail -n 100 artifacts/qa/appium/appium-server.log || true
+  exit 1
+fi
 export APPIUM_URL=http://127.0.0.1:4723
 export APPIUM_APP_PATH="$APK"
 export ANDROID_SERIAL=emulator-5554
