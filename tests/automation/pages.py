@@ -95,6 +95,8 @@ class NutryzaMobilePage:
         ))
 
     def close_food(self):
+        back = (AppiumBy.ACCESSIBILITY_ID, "food-back")
+        self.driver.find_element(*back).click()
         WebDriverWait(self.driver, 10).until(
-            EC.presence_of_element_located((AppiumBy.ACCESSIBILITY_ID, "food-back"))
-        ).click()
+            EC.invisibility_of_element_located(back)
+        )

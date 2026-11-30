@@ -19,8 +19,6 @@ def number_text(value):
 def test_catalogue_search_detail_and_nutrition_value(authenticated_mobile_driver, food):
     driver = authenticated_mobile_driver
     page = NutryzaMobilePage(driver)
-    if driver.find_elements(AppiumBy.ACCESSIBILITY_ID, "food-back"):
-        page.close_food()
     if not driver.find_elements(AppiumBy.ACCESSIBILITY_ID, "Search foods"):
         page.select_tab("Foods")
     page.search_food(food)
