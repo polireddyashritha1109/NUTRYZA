@@ -25,6 +25,9 @@ export default defineConfig(({ mode }) => {
   };
   return {
     base: "./",
+    resolve: {
+      dedupe: ["react", "react-dom"],
+    },
     plugins: [react(), tailwind(), {
       name: "static-host-headers",
       generateBundle() {
