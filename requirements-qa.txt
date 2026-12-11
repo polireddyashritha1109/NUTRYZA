@@ -1,0 +1,11 @@
+pytest==9.0.3
+pytest-timeout==2.3.1
+selenium==4.29.0
+Appium-Python-Client==5.1.1
+openpyxl==3.1.5
+matplotlib==3.10.1
+defusedxml==0.7.1
+certifi==2026.11.20
+idna==3.20
+pillow==13.0.0
+pygments==2.21.0

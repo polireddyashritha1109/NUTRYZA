@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="Appium: 300 distinct native food searches, details, and calorie calculations" time="2168.670963" disabled="0" errors="0" tests="300" failures="0" skipped="0" hostname="STEVE">
+		<testcase name="#1 Seaweed, Canadian Cultivated EMI-TSUNOMATA, dry" time="9.451324" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#2 Seaweed, Canadian Cultivated EMI-TSUNOMATA, rehydrated" time="7.753168" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#3 Potatoes, hash brown, refrigerated, unprepared" time="7.796211" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#4 Potatoes, hash brown, refrigerated, prepared, pan-fried in canola oil" time="7.898919" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#5 Sweet Potatoes, french fried, frozen as packaged, salt added in processing" time="8.121722" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#6 Whipped topping, frozen, low fat" time="7.255197" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#7 Milk, buttermilk, fluid, cultured, reduced fat" time="6.794232" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#8 Cheese, cottage, lowfat, 1% milkfat, lactose reduced" time="7.058897" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#9 Cheese, parmesan, low sodium" time="7.454915" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#10 Turkey, wing, smoked, cooked, with skin, bone removed" time="7.468498" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#11 Turkey, drumstick, smoked, cooked, with skin, bone removed" time="7.524386" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#12 Turkey, light or dark meat, smoked, cooked, skin and bone removed" time="7.417959" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#13 Hearts of palm, raw" time="7.521611" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#14 Cheese, cottage, lowfat, 1% milkfat, with vegetables" time="6.890155" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#15 Yeast extract spread" time="7.570857" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#16 Chicken, meatless, breaded, fried" time="6.912786" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#17 Tofu yogurt" time="6.779295" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#18 Milk, imitation, non-soy" time="6.943185" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#19 Cheese, mozzarella, low sodium" time="7.342860" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#20 Mollusks, scallop, (bay and sea), cooked, steamed" time="7.096958" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#21 Mollusks, snail, raw" time="7.034929" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#22 Turtle, green, raw" time="7.231328" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#23 Lemons, raw, without peel" time="7.209728" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#24 Lemon peel, raw" time="4.658361" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#25 Prickly pears, raw" time="5.142533" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#26 Plums, dried (prunes), stewed, without added sugar" time="5.130102" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#27 Plums, dried (prunes), stewed, with added sugar" time="5.610596" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#28 Prune juice, canned" time="5.249635" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#29 Pummelo, raw" time="4.463773" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#30 Raspberries, raw" time="5.282632" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#31 Raspberries, canned, red, heavy syrup pack, solids and liquids" time="4.532047" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#32 Raspberries, frozen, red, sweetened" time="4.816072" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#33 Sapodilla, raw" time="4.182815" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#34 Sapote, mamey, raw" time="6.168386" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#35 Soursop, raw" time="5.572966" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#36 Strawberries, raw" time="6.080986" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#37 Tamarinds, raw" time="4.581916" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#38 Fruit salad, (pineapple and papaya and banana and guava), tropical, canned, heavy syrup, solids and liquids" time="4.671168" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#39 Watermelon, raw" time="5.988486" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#40 Maraschino cherries, canned, drained" time="4.286374" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#41 Pineapple, canned, juice pack, drained" time="4.474196" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#42 Apricots, canned, heavy syrup, drained" time="5.340164" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#43 Cherries, sour, canned, water pack, drained" time="7.645986" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#44 Cherries, sweet, canned, pitted, heavy syrup, drained" time="5.805058" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#45 Apple juice, canned or bottled, unsweetened, with added ascorbic acid" time="6.119879" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#46 Applesauce, canned, unsweetened, with added ascorbic acid" time="5.026291" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#47 Applesauce, canned, sweetened, with salt" time="4.814641" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#48 Grapefruit juice, pink, raw" time="5.259635" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#49 Apple juice, frozen concentrate, unsweetened, diluted with 3 volume water, with added ascorbic acid" time="5.418268" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#50 Pears, raw, bartlett (Includes foods for USDA's Food Distribution Program)" time="5.672117" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#51 Pears, raw, red anjou" time="5.385329" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#52 Pears, raw, bosc (Includes foods for USDA's Food Distribution Program)" time="5.543868" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#53 Pears, raw, green anjou (Includes foods for USDA's Food Distribution Program)" time="5.430724" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#54 Prune puree" time="5.899011" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#55 Candied fruit" time="5.606925" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#56 Abiyuch, raw" time="5.179196" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#57 Rowal, raw" time="4.597337" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#58 Guava nectar, canned, with added ascorbic acid" time="5.830641" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#59 Mango nectar, canned" time="4.468145" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#60 Tamarind nectar, canned" time="6.165059" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#61 Pomegranate juice, bottled" time="6.148505" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#62 Nance, canned, syrup, drained" time="4.495927" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#63 Nance, frozen, unsweetened" time="4.999606" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#64 Naranjilla (lulo) pulp, frozen, unsweetened" time="6.229160" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#65 Horned melon (Kiwano)" time="4.701935" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#66 Orange Pineapple Juice Blend" time="5.637429" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#67 Apples, raw, fuji, with skin (Includes foods for USDA's Food Distribution Program)" time="6.571689" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#68 Orange juice, chilled, includes from concentrate, with added calcium and vitamins A, D, E" time="5.336091" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#69 Fruit juice smoothie, NAKED JUICE, MIGHTY MANGO" time="5.372567" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#70 Fruit juice smoothie, NAKED JUICE, GREEN MACHINE" time="5.309173" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#71 Fruit juice smoothie, BOLTHOUSE FARMS, BERRY BOOST" time="5.581500" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#72 Fruit juice smoothie, BOLTHOUSE FARMS, GREEN GOODNESS" time="5.026016" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#73 Fruit juice smoothie, BOLTHOUSE FARMS, strawberry banana" time="6.742479" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#74 Apple juice, canned or bottled, unsweetened, with added ascorbic acid, calcium, and potassium" time="4.923348" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#75 Cranberry sauce, whole, canned, OCEAN SPRAY" time="5.918844" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#76 Cranberry sauce, jellied, canned, OCEAN SPRAY" time="21.138209" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#77 Ruby Red grapefruit juice blend (grapefruit, grape, apple), OCEAN SPRAY, bottled, with added vitamin C" time="6.156199" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#78 Cherry juice, tart" time="6.397426" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#79 Raspberries, puree, seedless" time="7.531474" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#80 Raspberries, puree, with seeds" time="7.007921" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#81 Sweet Potatoes, french fried, crosscut, frozen, unprepared" time="8.254121" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#82 Sweet Potato puffs, frozen, unprepared" time="8.216701" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#83 Imitation cheese, american or cheddar, low cholesterol" time="18.144228" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#84 Cream substitute, liquid, light" time="5.836837" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#85 Cheese, monterey, low fat" time="8.974153" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#86 Papad" time="7.585326" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#87 Cheese, cottage, lowfat, 1% milkfat, no sodium added" time="7.381362" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#88 Cranberry juice, unsweetened" time="8.101911" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#89 Turkey, light or dark meat, smoked, cooked, with skin, bone removed" time="8.038623" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#90 Cheese, pasteurized process, cheddar or American, low sodium" time="7.812164" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#91 Cheese, swiss, low sodium" time="7.453751" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#92 Beans, baked, canned, no salt added" time="7.004986" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#93 Jellyfish, dried, salted" time="7.155852" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#94 Cheese, swiss, low fat" time="8.327278" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#95 Vital wheat gluten" time="7.669417" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#96 Frog legs, raw" time="7.151663" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#97 Fish, mackerel, salted" time="7.708175" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#98 Java-plum, (jambolan), raw" time="9.136543" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#99 Jujube, raw" time="7.759388" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#100 Jujube, Chinese, fresh, dried" time="8.738015" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#101 Kiwifruit, green, raw" time="8.648064" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#102 Kumquats, raw" time="8.123061" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#103 Limes, raw" time="6.980600" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#104 Lime juice, raw" time="7.088233" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#105 Blueberries, dried, sweetened" time="8.242005" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#106 Prunes, canned, heavy syrup pack, solids and liquids" time="8.774152" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#107 Plums, dried (prunes), uncooked" time="7.648388" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#108 Quinces, raw" time="6.967710" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#109 Raisins, golden, seedless" time="7.213099" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#110 Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)" time="7.507047" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#111 Raisins, seeded" time="7.299172" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#112 Rambutan, canned, syrup pack" time="9.548682" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#113 Rhubarb, frozen, cooked, with sugar" time="9.161542" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#114 Roselle, raw" time="7.497808" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#115 Rose-apples, raw" time="7.101503" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#116 Strawberries, canned, heavy syrup pack, solids and liquids" time="7.458813" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#117 Strawberries, frozen, unsweetened (Includes foods for USDA's Food Distribution Program)" time="7.169465" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#118 Strawberries, frozen, sweetened, sliced" time="7.957272" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#119 Sugar-apples, (sweetsop), raw" time="7.047592" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#120 Feijoa, raw" time="7.314090" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#121 Pears, asian, raw" time="8.034104" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#122 Fruit cocktail, canned, heavy syrup, drained" time="6.982252" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#123 Blueberries, canned, light syrup, drained" time="6.899897" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#124 Blueberries, wild, canned, heavy syrup, drained" time="6.582375" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#125 Peaches, canned, heavy syrup, drained" time="7.424697" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#126 Pears, canned, heavy syrup, drained" time="6.766240" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#127 Plums, canned, heavy syrup, drained" time="8.136931" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#128 Tangerines, (mandarin oranges), canned, juice pack, drained" time="6.617749" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#129 Peach nectar, canned, with added ascorbic acid" time="6.790695" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#130 Pear nectar, canned, with added ascorbic acid" time="6.727120" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#131 Pineapple juice, canned or bottled, unsweetened, with added ascorbic acid" time="6.340099" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#132 Apple juice, frozen concentrate, unsweetened, undiluted, with added ascorbic acid" time="7.257375" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#133 Grapefruit juice, white, bottled, unsweetened, OCEAN SPRAY" time="6.306942" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#134 Jackfruit, canned, syrup pack" time="6.990437" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#135 Dates, medjool" time="6.786141" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#136 Durian, raw or frozen" time="6.414389" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#137 Pineapple, raw, traditional varieties" time="6.840554" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#138 Pineapple, raw, extra sweet variety" time="7.379860" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#139 Clementines, raw" time="6.329341" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#140 Guanabana nectar, canned" time="7.549912" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#141 Juice, apple and grape blend, with added ascorbic acid" time="7.390788" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#142 Juice, apple, grape and pear blend, with added ascorbic acid and calcium" time="9.192192" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#143 Plantains, green, fried" time="7.267431" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#144 Plantains, yellow, fried, Latino restaurant" time="8.333193" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#145 Apples, raw, red delicious, with skin (Includes foods for USDA's Food Distribution Program)" time="6.930335" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#146 Apples, raw, golden delicious, with skin" time="7.278687" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#147 Apples, raw, granny smith, with skin (Includes foods for USDA's Food Distribution Program)" time="7.923710" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#148 Apples, raw, gala, with skin (Includes foods for USDA's Food Distribution Program)" time="7.592370" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#149 Pineapple juice, canned, not from concentrate, unsweetened, with added vitamins A, C and E" time="6.726937" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#150 Fruit juice smoothie, NAKED JUICE, BLUE MACHINE" time="7.355461" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#151 Grape juice, canned or bottled, unsweetened, with added ascorbic acid and calcium" time="21.288023" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#152 Fruit juice smoothie, ODWALLA, ORIGINAL SUPERFOOD" time="8.328286" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#153 Raspberries, frozen, red, unsweetened" time="5.686192" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#154 Guava nectar, with sucralose, canned" time="6.683621" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#155 Kiwifruit, ZESPRI SunGold, raw" time="5.011696" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#156 Cranberry juice blend, 100% juice, bottled, with added vitamin C and calcium" time="7.198418" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#157 Fruit juice smoothie, ODWALLA, strawberry banana" time="7.162858" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#158 Fruit juice smoothie, NAKED JUICE, strawberry banana" time="8.010803" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#159 Plantains, green, raw" time="6.696309" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#160 Plantains, green, boiled" time="5.264446" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#161 Raspberry juice concentrate" time="7.805664" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#162 Artichokes, (globe or french), cooked, boiled, drained, without salt" time="7.661753" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#163 Artichokes, (globe or french), frozen, unprepared" time="6.398519" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#164 Artichokes, (globe or french), frozen, cooked, boiled, drained, without salt" time="7.470381" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#165 Balsam-pear (bitter gourd), leafy tips, raw" time="7.241660" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#166 Balsam-pear (bitter gourd), leafy tips, cooked, boiled, drained, without salt" time="5.837566" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#167 Beans, kidney, mature seeds, sprouted, cooked, boiled, drained, without salt" time="6.880727" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#168 Lima beans, immature seeds, raw" time="6.967196" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#169 Corn, sweet, yellow, canned, drained solids, rinsed with tap water" time="6.878882" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#170 Corn, sweet, yellow, frozen, kernels cut off cob, unprepared (Includes foods for USDA's Food Distribution Program)" time="7.594283" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#171 Corn, sweet, yellow, frozen, kernels cut off cob, boiled, drained, without salt" time="7.338501" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#172 Corn, sweet, yellow, frozen, kernels on cob, unprepared" time="7.312755" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#173 Corn, sweet, yellow, frozen, kernels on cob, cooked, boiled, drained, without salt" time="7.131914" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#174 Cowpeas (blackeyes), immature seeds, cooked, boiled, drained, without salt" time="7.389871" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#175 Cowpeas (blackeyes), immature seeds, frozen, unprepared" time="6.727647" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#176 Cowpeas (blackeyes), immature seeds, frozen, cooked, boiled, drained, without salt" time="6.851507" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#177 Cowpeas, young pods with seeds, raw" time="6.998309" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#178 Cress, garden, raw" time="7.199113" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#179 Edamame, frozen, unprepared" time="6.735664" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#180 Edamame, frozen, prepared" time="7.398608" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#181 Gourd, dishcloth (towelgourd), cooked, boiled, drained, without salt" time="7.192552" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#182 Drumstick leaves, raw" time="6.840578" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#183 Drumstick leaves, cooked, boiled, drained, without salt" time="7.050399" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#184 Pepeao, dried" time="6.833371" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#185 Jute, potherb, raw" time="7.596688" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#186 Jute, potherb, cooked, boiled, drained, without salt" time="6.595190" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#187 Kale, raw" time="7.151824" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#188 Mushrooms, Chanterelle, raw" time="10.855221" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#189 Mushrooms, morel, raw" time="6.814755" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#190 Kohlrabi, raw" time="7.299175" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#191 Kohlrabi, cooked, boiled, drained, without salt" time="6.701795" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#192 Leeks, (bulb and lower leaf-portion), cooked, boiled, drained, without salt" time="7.093559" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#193 Lentils, sprouted, raw" time="7.490423" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#194 Lentils, sprouted, cooked, stir-fried, without salt" time="7.375545" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#195 Lotus root, cooked, boiled, drained, without salt" time="7.332407" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#196 Mountain yam, hawaii, raw" time="7.582791" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#197 Mountain yam, hawaii, cooked, steamed, without salt" time="6.927741" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#198 Mushrooms, shiitake, stir-fried" time="7.339153" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#199 Mushrooms, shiitake, dried" time="6.764671" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#200 Mushrooms, shiitake, cooked, without salt" time="6.853083" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#201 Potatoes, french fried, all types, salt added in processing, frozen, unprepared" time="7.081856" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#202 Potato wedges, frozen (Includes foods for USDA's Food Distribution Program)" time="6.838320" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#203 Potatoes, french fried, steak fries, salt added in processing, frozen, as purchased" time="7.274765" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#204 Potatoes, french fried, steak fries, salt added in processing, frozen, oven-heated" time="7.442212" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#205 Pumpkin, raw" time="7.354659" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#206 Pumpkin, canned, without salt" time="8.069553" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#207 Radishes, oriental, dried" time="7.176170" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#208 Rutabagas, raw" time="7.140177" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#209 Rutabagas, cooked, boiled, drained, without salt" time="6.931380" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#210 Seaweed, irishmoss, raw" time="7.251571" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#211 Seaweed, kelp, raw" time="8.540158" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#212 Seaweed, laver, raw" time="6.343943" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#213 Sesbania flower, raw" time="9.876023" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#214 Soybeans, mature seeds, sprouted, cooked, steamed" time="6.644203" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#215 Soybeans, mature seeds, sprouted, cooked, stir-fried" time="6.658198" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#216 Squash, summer, crookneck and straightneck, frozen, cooked, boiled, drained, without salt" time="6.521754" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#217 Squash, summer, zucchini, italian style, canned" time="6.585424" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#218 Squash, winter, acorn, raw" time="7.313616" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#219 Squash, winter, butternut, frozen, unprepared" time="6.587778" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#220 Squash, winter, butternut, frozen, cooked, boiled, without salt" time="7.101433" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#221 Squash, winter, hubbard, raw" time="6.724541" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#222 Squash, winter, hubbard, baked, without salt" time="7.228578" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#223 Succotash, (corn and limas), cooked, boiled, drained, without salt" time="7.174695" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#224 Succotash, (corn and limas), canned, with cream style corn" time="6.928096" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#225 Succotash, (corn and limas), canned, with whole kernel corn, solids and liquids" time="6.771210" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#226 Succotash, (corn and limas), frozen, unprepared" time="23.323695" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#227 Succotash, (corn and limas), frozen, cooked, boiled, drained, without salt" time="7.440994" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#228 Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)" time="7.866391" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#229 Sweet potato, cooked, baked in skin, flesh, without salt" time="7.486776" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#230 Sweet potato, cooked, boiled, without skin" time="7.128194" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#231 Sweet potato, canned, vacuum pack" time="6.988104" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#232 Taro, cooked, without salt" time="7.132643" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#233 Taro leaves, raw" time="7.592505" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#234 Arrowroot, raw" time="3.882828" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#235 Arrowhead, cooked, boiled, drained, with salt" time="6.987866" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#236 Balsam-pear (bitter gourd), leafy tips, cooked, boiled, drained, with salt" time="6.896835" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#237 Lima beans, immature seeds, frozen, fordhook, cooked, boiled, drained, with salt" time="7.737537" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#238 Beans, navy, mature seeds, sprouted, cooked, boiled, drained, with salt" time="7.433290" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#239 Beans, pinto, immature seeds, frozen, cooked, boiled, drained, with salt" time="7.812023" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#240 Beets, cooked, boiled. drained, with salt" time="7.311751" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#241 Beets, canned, no salt added, solids and liquids" time="7.255679" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#242 Beet greens, cooked, boiled, drained, with salt" time="7.271000" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#243 Borage, cooked, boiled, drained, with salt" time="12.005223" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#244 Broccoli, cooked, boiled, drained, with salt" time="7.442266" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#245 Broccoli, frozen, chopped, cooked, boiled, drained, with salt" time="6.278136" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#246 Broccoli, frozen, spears, cooked, boiled, drained, with salt" time="6.765632" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#247 Brussels sprouts, cooked, boiled, drained, with salt" time="6.851974" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#248 Cabbage, red, cooked, boiled, drained, with salt" time="6.598805" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#249 Carrots, canned, no salt added, drained solids" time="6.928821" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#250 Carrots, frozen, cooked, boiled, drained, with salt" time="7.240320" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#251 Collards, cooked, boiled, drained, with salt" time="7.066586" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#252 Collards, frozen, chopped, cooked, boiled, drained, with salt" time="6.981463" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#253 Corn, sweet, yellow, cooked, boiled, drained, with salt" time="7.085459" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#254 Cowpeas (blackeyes), immature seeds, cooked, boiled, drained, with salt" time="6.886106" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#255 Cowpeas (blackeyes), immature seeds, frozen, cooked, boiled, drained, with salt" time="6.841674" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#256 Cowpeas, young pods with seeds, cooked, boiled, drained, with salt" time="7.282716" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#257 Gourd, dishcloth (towelgourd), cooked, boiled, drained, with salt" time="6.580684" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#258 Drumstick leaves, cooked, boiled, drained, with salt" time="6.919422" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#259 Drumstick pods, cooked, boiled, drained, with salt" time="7.234333" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#260 Hyacinth-beans, immature seeds, cooked, boiled, drained, with salt" time="6.873172" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#261 Lambsquarters, cooked, boiled, drained, with salt" time="6.893998" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#262 Leeks, (bulb and lower leaf-portion), cooked, boiled, drained, with salt" time="6.982016" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#263 Lotus root, cooked, boiled, drained, with salt" time="6.949104" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#264 Mushrooms, white, cooked, boiled, drained, with salt" time="7.417004" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#265 Corn, sweet, white, raw" time="6.744857" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#266 Corn, sweet, white, cooked, boiled, drained, without salt" time="7.922491" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#267 Corn, sweet, white, cooked, boiled, drained, with salt" time="6.789649" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#268 Corn, sweet, white, canned, whole kernel, regular pack, solids and liquids" time="6.859172" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#269 Corn, sweet, white, canned, vacuum pack, regular pack" time="6.799791" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#270 Corn, sweet, white, canned, vacuum pack, no salt added" time="7.434578" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#271 Corn, sweet, white, frozen, kernels cut off cob, unprepared" time="7.609272" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#272 Corn, sweet, white, frozen, kernels cut off cob, boiled, drained, without salt" time="6.770876" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#273 Peppers, sweet, red, sauteed" time="7.314255" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#274 Lentils, sprouted, cooked, stir-fried, with salt" time="13.335465" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#275 Mountain yam, hawaii, cooked, steamed, with salt" time="7.470890" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#276 Tree fern, cooked, with salt" time="6.827882" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#277 Potatoes, mashed, prepared from granules, without milk, whole milk and margarine" time="6.299557" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#278 Potatoes, mashed, home-prepared, whole milk and butter added" time="6.912731" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#279 Catsup" time="6.957011" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#280 Pickle relish, hot dog" time="6.842986" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#281 Pickle relish, sweet" time="6.852826" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#282 Tomatillos, raw" time="7.492931" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#283 Tomatoes, sun-dried" time="6.534617" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#284 Carrots, baby, raw" time="7.636450" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#285 Hearts of palm, canned" time="4.683280" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#286 Peppers, hot chile, sun-dried" time="7.638153" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#287 Lemon grass (citronella), raw" time="7.250719" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#288 Beans, fava, in pod, raw" time="4.778655" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#289 Grape leaves, raw" time="7.162534" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#290 Peppers, jalapeno, raw" time="7.599281" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#291 Peppers, hungarian, raw" time="4.531244" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#292 Peppers, pasilla, dried" time="7.438605" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#293 Mushrooms, oyster, raw" time="7.462729" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#294 Fungi, Cloud ears, dried" time="6.931018" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#295 Mushrooms, straw, canned, drained solids" time="6.984921" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#296 Wasabi, root, raw" time="7.150485" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#297 Fiddlehead ferns, frozen, unprepared" time="6.645060" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#298 Nuts, coconut meat, dried (desiccated), creamed" time="7.449797" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#299 Nuts, coconut meat, dried (desiccated), sweetened, shredded" time="7.054665" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+		<testcase name="#300 Seeds, sisymbrium sp. seeds, whole, dried" time="7.358182" classname="test" file="D:\Nutryza\tests\appium\food-catalogue.test.js"/>
+	</testsuite>
+	<!-- tests 301 -->
+	<!-- suites 0 -->
+	<!-- pass 301 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 2173993.8231 -->
+</testsuites>

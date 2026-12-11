@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="estimates a reasonable adult energy target" time="0.005794" classname="test" file="D:\Nutryza\tests\core.test.ts"/>
+	<testcase name="rejects invalid adult profile measurements" time="0.000905" classname="test" file="D:\Nutryza\tests\core.test.ts"/>
+	<testcase name="portions and totals scale nutrients without treating unknown values as zero" time="0.002122" classname="test" file="D:\Nutryza\tests\core.test.ts"/>
+	<testcase name="matches normalized aliases and tokens" time="0.003135" classname="test" file="D:\Nutryza\tests\core.test.ts"/>
+	<testcase name="generates a deterministic seven-day plan when suitable foods exist" time="0.095279" classname="test" file="D:\Nutryza\tests\core.test.ts"/>
+	<testcase name="allergen and CKD constraints pause unsafe automated planning" time="0.001975" classname="test" file="D:\Nutryza\tests\core.test.ts"/>
+	<testcase name="history uses local date keys and retains entry counts" time="0.007323" classname="test" file="D:\Nutryza\tests\core.test.ts"/>
+	<testcase name="real USDA dataset loads >10,000 foods across official sources" time="0.005429" classname="test" file="D:\Nutryza\tests\real-data.test.ts"/>
+	<testcase name="meal optimizer produces deterministic, reproducible 7-day plan on real USDA data" time="1.803593" classname="test" file="D:\Nutryza\tests\real-data.test.ts"/>
+	<testcase name="plant-based diet filter restricts real-data meals to plant foods" time="0.053312" classname="test" file="D:\Nutryza\tests\real-data.test.ts"/>
+	<testcase name="Hypertension DASH rule enforces daily sodium &lt;= 2300 mg on real data" time="0.113284" classname="test" file="D:\Nutryza\tests\real-data.test.ts"/>
+	<testcase name="estimate returns evidence-based adult NASEM/NIH DRI reference targets" time="0.000466" classname="test" file="D:\Nutryza\tests\real-data.test.ts"/>
+	<testcase name="sync merges entries from multiple devices without dropping distinct logs" time="0.052156" classname="test" file="D:\Nutryza\tests\sync.test.ts"/>
+	<testcase name="sync resolves edits by update time and propagates tombstone removals" time="0.001087" classname="test" file="D:\Nutryza\tests\sync.test.ts"/>
+	<testcase name="sync preserves a newer offline edit over an older cloud version" time="0.000482" classname="test" file="D:\Nutryza\tests\sync.test.ts"/>
+	<testcase name="nutrition history omits synced tombstones" time="0.001573" classname="test" file="D:\Nutryza\tests\sync.test.ts"/>
+	<testcase name="nutrition history calculates synced foods absent from the local catalogue" time="0.000884" classname="test" file="D:\Nutryza\tests\sync.test.ts"/>
+	<testcase name="local data migrates once but is never synced into another account" time="0.000493" classname="test" file="D:\Nutryza\tests\sync.test.ts"/>
+	<!-- tests 18 -->
+	<!-- suites 0 -->
+	<!-- pass 18 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 2884.014 -->
+</testsuites>

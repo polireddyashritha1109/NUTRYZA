@@ -1,0 +1,12 @@
+{
+  "name": "@nutryza/sync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.ts",
+  "dependencies": {
+    "@nutryza/core": "*",
+    "@supabase/supabase-js": "^2",
+    "react": "19.3.0"
+  }
+}

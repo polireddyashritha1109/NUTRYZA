@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="Selenium: 300 distinct food searches, details, and calorie calculations" time="140.337593" disabled="0" errors="0" tests="300" failures="0" skipped="0" hostname="STEVE">
+		<testcase name="#1 Pillsbury Golden Layer Buttermilk Biscuits, Artificial Flavor, refrigerated dough" time="0.957292" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#2 Pillsbury, Cinnamon Rolls with Icing, refrigerated dough" time="0.439706" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#3 Kraft Foods, Shake N Bake Original Recipe, Coating for Pork, dry" time="0.471917" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#4 George Weston Bakeries, Thomas English Muffins" time="0.514284" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#5 Waffles, buttermilk, frozen, ready-to-heat" time="0.523997" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#6 Waffle, buttermilk, frozen, ready-to-heat, toasted" time="0.447288" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#7 Waffle, buttermilk, frozen, ready-to-heat, microwaved" time="0.430028" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#8 Waffle, plain, frozen, ready-to-heat, microwave" time="0.427027" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#9 Pie Crust, Cookie-type, Graham Cracker, Ready Crust" time="0.411477" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#10 Pie Crust, Cookie-type, Chocolate, Ready Crust" time="0.393984" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#11 Pie, Dutch Apple, Commercially Prepared" time="0.385654" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#12 Pie crust, deep dish, frozen, unbaked, made with enriched flour" time="0.399990" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#13 Waffles, chocolate chip, frozen, ready-to-heat" time="0.408535" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#14 Tostada shells, corn" time="0.421510" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#15 Bread, salvadoran sweet cheese (quesadilla salvadorena)" time="0.411089" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#16 Bread, pound cake type, pan de torta salvadoran" time="0.438156" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#17 Pastry, Pastelitos de Guava (guava pastries)" time="0.422509" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#18 Crackers, snack, Goya Crackers" time="0.428080" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#19 Crackers, cream, Gamesa Sabrosas" time="0.416409" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#20 Crackers, cream, La Moderna Rikis Cream Crackers" time="0.406369" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#21 Bread, white wheat" time="0.422129" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#22 Bagels, wheat" time="0.413783" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#23 Cream puff, eclair, custard or cream filled, iced" time="0.436599" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#24 Tortillas, ready-to-bake or -fry, flour, shelf stable" time="0.419237" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#25 Snacks, beef jerky, chopped and formed" time="0.377987" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#26 Snacks, corn-based, extruded, chips, plain" time="0.384911" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#27 Snacks, corn-based, extruded, chips, barbecue-flavor" time="0.389168" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#28 Snacks, corn-based, extruded, cones, plain" time="0.426154" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#29 Snacks, fruit leather, pieces" time="0.394342" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#30 Snacks, fruit leather, rolls" time="0.369467" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#31 Snacks, granola bars, hard, plain" time="0.398618" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#32 Snacks, granola bars, hard, almond" time="0.412938" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#33 Snacks, granola bars, soft, uncoated, raisin" time="0.385616" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#34 Snacks, granola bars, soft, coated, milk chocolate coating, chocolate chip" time="0.392883" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#35 Candies, honey-combed, with peanut butter" time="0.376875" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#36 Snacks, granola bars, soft, coated, milk chocolate coating, peanut butter" time="0.389681" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#37 Snacks, granola bars, soft, uncoated, peanut butter and chocolate chip" time="0.384110" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#38 Snacks, popcorn, oil-popped, microwave, regular flavor, no trans fat" time="0.402922" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#39 Snacks, popcorn, cakes" time="0.394408" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#40 Snacks, popcorn, caramel-coated, with peanuts" time="0.450205" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#41 Snacks, popcorn, caramel-coated, without peanuts" time="0.394660" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#42 Snacks, potato chips, made from dried potatoes, reduced fat" time="0.431042" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#43 Snacks, potato chips, made from dried potatoes, sour-cream and onion-flavor" time="0.426235" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#44 Snacks, pretzels, hard, plain, salted" time="0.409044" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#45 Snacks, pretzels, hard, confectioner's coating, chocolate-flavor" time="0.560866" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#46 Snacks, rice cakes, brown rice, sesame seed" time="0.428151" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#47 Snacks, tortilla chips, plain, white corn, salted" time="0.480318" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#48 Snacks, tortilla chips, nacho cheese" time="0.416540" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#49 Snacks, tortilla chips, ranch-flavor" time="0.391909" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#50 Snacks, trail mix, regular" time="0.397272" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#51 Candies, ALMOND JOY Candy Bar" time="0.399296" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#52 Candies, TWIZZLERS CHERRY BITES" time="0.412460" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#53 Candies, NESTLE, BIT-O'-HONEY Candy Chews" time="0.408735" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#54 Candies, NESTLE, BUTTERFINGER Bar" time="0.437279" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#55 Candies, caramels, chocolate-flavor roll" time="0.409047" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#56 Baking chocolate, unsweetened, liquid" time="0.402234" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#57 Baking chocolate, unsweetened, squares" time="0.411342" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#58 Candies, confectioner's coating, yogurt" time="0.409751" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#59 Candies, confectioner's coating, peanut butter" time="0.425151" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#60 Candies, white chocolate" time="0.420645" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#61 Ice creams, vanilla, light" time="0.437676" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#62 Ice creams, vanilla, rich" time="0.396795" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#63 Desserts, flan, caramel custard, prepared-from-recipe" time="0.413950" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#64 Ice creams, vanilla" time="0.486364" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#65 Ice creams, vanilla, light, soft-serve" time="0.399967" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#66 Sherbet, orange" time="0.380169" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#67 Candies, fudge, peanut butter, prepared-from-recipe" time="0.389189" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#68 Candies, fudge, vanilla, prepared-from-recipe" time="0.412251" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#69 Candies, fudge, vanilla with nuts" time="0.385617" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#70 Candies, NESTLE, GOOBERS Chocolate Covered Peanuts" time="0.377713" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#71 Candies, NESTLE, BABY RUTH Bar" time="0.399014" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#72 Candies, TWIZZLERS Strawberry Twists Candy" time="0.400527" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#73 Syrups, table blends, pancake, with butter" time="0.431595" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#74 Ice creams, chocolate, light" time="0.465627" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#75 Candies, NESTLE, CHUNKY Bar" time="0.419901" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#76 Candies, milk chocolate" time="0.445572" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#77 Puddings, banana, dry mix, instant, prepared with 2% milk" time="0.434010" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#78 Puddings, banana, dry mix, regular, prepared with 2% milk" time="0.458984" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#79 Andrea's, Gluten Free Soft Dinner Roll" time="0.468345" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#80 Crunchmaster, Multi-Grain Crisps, Snack Crackers, Gluten-Free" time="0.419925" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#81 Glutino, Gluten Free Cookies, Chocolate Vanilla Creme" time="0.407831" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#82 Glutino, Gluten Free Cookies, Vanilla Creme" time="0.394757" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#83 Pepperidge Farm, Goldfish, Baked Snack Crackers, Original" time="0.428475" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#84 Pepperidge Farm, Goldfish, Baked Snack Crackers, Parmesan" time="0.403446" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#85 Pepperidge Farm, Goldfish, Baked Snack Crackers, Pizza" time="0.417316" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#86 Rudi's, Gluten-Free Bakery, Original Sandwich Bread" time="0.390164" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#87 Udi's, Gluten Free, Soft &amp; Delicious White Sandwich Bread" time="0.409803" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#88 Udi's, Gluten Free, Soft &amp; Hearty Whole Grain Bread" time="0.404344" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#89 Udi's, Gluten Free, Whole Grain Dinner Rolls" time="0.407700" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#90 Van's, Gluten Free, Totally Original Pancakes" time="0.421789" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#91 Seaweed, Canadian Cultivated EMI-TSUNOMATA, dry" time="0.411557" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#92 Seaweed, Canadian Cultivated EMI-TSUNOMATA, rehydrated" time="0.383812" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#93 Potatoes, hash brown, refrigerated, unprepared" time="0.441361" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#94 Potatoes, hash brown, refrigerated, prepared, pan-fried in canola oil" time="0.402990" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#95 Sweet Potatoes, french fried, frozen as packaged, salt added in processing" time="0.414474" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#96 Moose, meat, raw (Alaska Native)" time="0.411986" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#97 Mashu roots, raw (Alaska Native)" time="0.418917" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#98 Moose, liver, braised (Alaska Native)" time="0.443487" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#99 Seal, bearded (Oogruk), meat, raw (Alaska Native)" time="0.466637" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#100 Oil, bearded seal (Oogruk) (Alaska Native)" time="0.454050" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#101 Oopah (tunicate), whole animal (Alaska Native)" time="0.409199" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#102 Owl, horned, flesh, raw (Alaska Native)" time="0.397259" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#103 Fish, salmon, king, chinook, smoked and canned (Alaska Native)" time="0.444322" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#104 Fish, salmon, king, chinook, smoked, brined (Alaska Native)" time="0.391446" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#105 Fish, salmon, king, chinook, liver (Alaska Native)" time="0.396034" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#106 Duck, scoter, white-winged, meat (Alaska Native)" time="0.387498" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#107 Sea cucumber, yane (Alaska Native)" time="0.387915" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#108 Squirrel, ground, meat (Alaska Native)" time="0.406547" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#109 Tea, tundra, herb and laborador combination (Alaska Native)" time="0.407291" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#110 Walrus, meat, dried (Alaska Native)" time="0.393196" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#111 Deer (venison), sitka, raw (Alaska Native)" time="0.395758" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#112 Whale, bowhead, subcutaneous fat (blubber) (Alaska Native)" time="0.388896" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#113 Whale, bowhead, skin and subcutaneous fat (muktuk) (Alaska Native)" time="0.385331" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#114 Oil, whale, bowhead (Alaska Native)" time="0.373429" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#115 Fish, whitefish, broad, liver (Alaska Native)" time="0.433580" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#116 Mush, blue corn with ash (Navajo)" time="0.541246" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#117 Cornmeal, blue (Navajo)" time="0.456673" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#118 Melon, banana (Navajo)" time="0.403413" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#119 Chilchen (Red Berry Beverage) (Navajo)" time="0.437352" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#120 Corn, dried (Navajo)" time="0.414693" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#121 Squash, Indian, cooked, boiled (Navajo)" time="0.602067" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#122 Bread, kneel down (Navajo)" time="0.504028" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#123 Mutton, cooked, roasted (Navajo)" time="0.439524" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#124 Frybread, made with lard (Navajo)" time="0.481768" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#125 Tamales (Navajo)" time="0.443038" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#126 Stew, steamed corn (Navajo)" time="0.464075" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#127 Fish, halibut, raw, with skin (Alaska Native)" time="0.463121" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#128 Fish, salmon, coho (silver), raw (Alaska Native)" time="0.472736" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#129 Blueberries, wild, raw (Alaska Native)" time="0.460429" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#130 Oil, spotted seal (Alaska Native)" time="0.509359" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#131 Fish, salmon, red, canned, bones removed (Alaska Native)" time="0.443620" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#132 Fish, whitefish, eggs (Alaska Native)" time="0.453581" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#133 Caribou, rump meat, half dried (Alaska Native)" time="0.454821" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#134 Fish, salmon, red, (sockeye), canned, smoked (Alaska Native)" time="0.519069" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#135 Fish, salmon, red, (sockeye), kippered (Alaska Native)" time="0.436235" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#136 Fish, salmon, king, with skin, kippered, (Alaska Native)" time="0.447492" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#137 Fish, sheefish, raw (Alaska Native)" time="0.446472" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#138 Buffalo, free range, top round steak, raw (Shoshone Bannock)" time="0.427205" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#139 Seal, bearded (Oogruk), meat, partially dried (Alaska Native)" time="0.430352" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#140 Buffalo, free range, top round steak, cooked (Shoshone Bannock)" time="0.589649" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#141 Elk, free range, roast, eye of round, raw (Shoshone Bannock)" time="0.487195" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#142 Corn, dried, yellow (Northern Plains Indians)" time="0.442650" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#143 Smelt, dried (Alaska Native)" time="0.416540" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#144 Frybread, made with lard (Apache)" time="0.422852" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#145 Corned beef and potatoes in tortilla (Apache)" time="0.416149" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#146 ON THE BORDER, soft taco with ground beef, cheese and lettuce" time="0.547862" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#147 Restaurant, Mexican, soft taco with ground beef, cheese and lettuce" time="0.525665" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#148 Restaurant, Latino, chicken and rice, entree, prepared" time="0.622471" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#149 Restaurant, Latino, empanadas, beef, prepared" time="0.661395" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#150 Restaurant, Latino, pupusas con frijoles (pupusas, bean)" time="0.607033" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#151 Restaurant, Latino, pupusas con queso (pupusas, cheese)" time="0.471207" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#152 Restaurant, Latino, pupusas del cerdo (pupusas, pork)" time="0.485744" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#153 Restaurant, Latino, tamale, corn" time="0.511173" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#154 Restaurant, Mexican, spanish rice" time="0.498062" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#155 Restaurant, Mexican, refried beans" time="0.440251" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#156 Restaurant, Chinese, egg rolls, assorted" time="0.433329" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#157 Restaurant, Chinese, fried rice, without meat" time="0.571952" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#158 CRACKER BARREL, steak fries" time="0.467145" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#159 CRACKER BARREL, grilled sirloin steak" time="0.438835" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#160 CRACKER BARREL, macaroni n' cheese plate, from kid's menu" time="0.467568" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#161 DENNY'S, french fries" time="0.493493" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#162 DENNY'S, top sirloin steak" time="0.432449" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#163 Restaurant, Chinese, lemon chicken" time="0.441312" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#164 Restaurant, Chinese, general tso's chicken" time="0.433879" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#165 Restaurant, Chinese, kung pao chicken" time="0.407537" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#166 Restaurant, Chinese, vegetable lo mein, without meat" time="0.421876" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#167 Restaurant, Chinese, chicken and vegetables" time="0.422260" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#168 Restaurant, Chinese, orange chicken" time="0.439729" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#169 Restaurant, Italian, spaghetti with meat sauce" time="0.416126" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#170 Beverages, fruit-flavored drink, dry powdered mix, low calorie, with aspartame" time="0.451507" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#171 Pectin, liquid" time="0.431952" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#172 Frozen novelties, ice cream type, vanilla ice cream, light, no sugar added, chocolate coated" time="0.477382" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#173 Creamy dressing, made with sour cream and/or buttermilk and oil, reduced calorie" time="0.417127" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#174 Bologna, beef and pork, low fat" time="0.436358" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#175 Milk dessert, frozen, milk-fat free, chocolate" time="0.431111" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#176 Whipped topping, frozen, low fat" time="0.437624" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#177 Cream substitute, powdered, light" time="0.396061" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#178 Candies, MARS SNACKFOOD US, M&amp;M's Peanut Butter Chocolate Candies" time="0.442730" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#179 Babyfood, apple yogurt dessert, strained" time="0.428415" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#180 Vegetable oil-butter spread, reduced calorie" time="0.482484" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#181 Salad dressing, blue or roquefort cheese dressing, light" time="0.436780" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#182 Salad dressing, french dressing, reduced calorie" time="0.419122" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#183 Sausage, turkey and pork, fresh, bulk, patty or link, cooked" time="0.422670" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#184 Mayonnaise, made with tofu" time="0.416305" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#185 Frankfurter, beef, low fat" time="0.478353" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#186 Milk, buttermilk, fluid, cultured, reduced fat" time="0.450726" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#187 Pork sausage rice links, brown and serve, cooked" time="0.428071" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#188 Salad dressing, blue or roquefort cheese dressing, fat-free" time="0.495537" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#189 Salad Dressing, mayonnaise-like, fat-free" time="0.485164" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#190 Candies, MARS SNACKFOOD US, MILKY WAY Midnight Bar" time="0.602688" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#191 Oil, flaxseed, cold pressed" time="0.501494" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#192 Cheese, cottage, lowfat, 1% milkfat, lactose reduced" time="0.495116" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#193 Salad dressing, bacon and tomato" time="0.511482" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#194 Cheese, parmesan, low sodium" time="0.417641" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#195 Jams, preserves, marmalade, reduced sugar" time="0.523157" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#196 Beverages, fruit-flavored drink, powder, with high vitamin C with other added vitamins, low calorie" time="1.044543" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#197 Tomato and vegetable juice, low sodium" time="0.631499" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#198 Turkey, wing, smoked, cooked, with skin, bone removed" time="0.462044" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#199 Turkey, drumstick, smoked, cooked, with skin, bone removed" time="0.468888" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#200 Beverages, Chocolate-flavored drink, whey and milk based" time="0.478586" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#201 Pork, cured, bacon, cooked, broiled, pan-fried or roasted, reduced sodium" time="0.484277" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#202 Turkey, light or dark meat, smoked, cooked, skin and bone removed" time="0.462511" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#203 Hearts of palm, raw" time="0.475739" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#204 Cereals ready-to-eat, POST, Shredded Wheat n' Bran, spoon-size" time="0.463650" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#205 Cheese, cottage, lowfat, 1% milkfat, with vegetables" time="0.422724" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#206 Yeast extract spread" time="0.521766" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#207 Babyfood, juice, pear" time="0.407520" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#208 Chicken, meatless, breaded, fried" time="0.393231" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#209 Babyfood, meat, beef with vegetables, toddler" time="0.396908" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#210 Frozen novelties, juice type, juice with cream" time="0.386889" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#211 Tofu yogurt" time="0.445635" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#212 Alcoholic beverage, rice (sake)" time="0.383536" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#213 Millet, puffed" time="0.443372" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#214 Cereals ready-to-eat, OAT BRAN FLAKES, HEALTH VALLEY" time="0.426077" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#215 Babyfood, mixed fruit yogurt, strained" time="0.403347" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#216 Beverages, ABBOTT, ENSURE PLUS, ready-to-drink" time="0.416815" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#217 Babyfood, rice and apples, dry" time="0.426878" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#218 Babyfood, juice, apple - cherry" time="0.485110" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#219 Milk, imitation, non-soy" time="0.450716" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#220 Babyfood, cereal, rice with pears and apple, dry, instant fortified" time="0.451935" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#221 Babyfood, banana no tapioca, strained" time="0.422830" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#222 Babyfood, banana apple dessert, strained" time="0.425644" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#223 Breakfast bar, corn flake crust with fruit" time="0.431053" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#224 Cheese, mozzarella, low sodium" time="0.422325" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#225 Mayonnaise dressing, no cholesterol" time="0.437505" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#226 Oil, corn, peanut, and olive" time="0.420318" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#227 Pie fillings, blueberry, canned" time="0.393765" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#228 Beverages, Cocktail mix, non-alcoholic, concentrated, frozen" time="0.437216" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#229 Puddings, chocolate flavor, low calorie, regular, dry mix" time="0.407373" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#230 Puddings, all flavors except chocolate, low calorie, regular, dry mix" time="0.440380" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#231 Mollusks, scallop, (bay and sea), cooked, steamed" time="0.410151" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#232 Syrup, Cane" time="0.396519" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#233 Mollusks, snail, raw" time="0.401822" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#234 Turtle, green, raw" time="0.387870" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#235 Lemons, raw, without peel" time="0.414990" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#236 Lemon juice, raw" time="0.385610" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#237 Lemon juice from concentrate, canned or bottled" time="0.409637" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#238 Lemon peel, raw" time="0.400451" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#239 Prickly pears, raw" time="0.450340" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#240 Plums, dried (prunes), stewed, without added sugar" time="0.419570" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#241 Plums, dried (prunes), stewed, with added sugar" time="0.412293" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#242 Prune juice, canned" time="0.406196" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#243 Pummelo, raw" time="0.399744" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#244 Raspberries, raw" time="0.401742" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#245 Raspberries, canned, red, heavy syrup pack, solids and liquids" time="0.505806" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#246 Raspberries, frozen, red, sweetened" time="0.465548" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#247 Rhubarb, raw" time="0.410109" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#248 Sapodilla, raw" time="0.425765" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#249 Sapote, mamey, raw" time="0.394898" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#250 Soursop, raw" time="0.417030" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#251 Strawberries, raw" time="0.720281" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#252 Tamarinds, raw" time="0.534343" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#253 Fruit salad, (pineapple and papaya and banana and guava), tropical, canned, heavy syrup, solids and liquids" time="0.469635" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#254 Watermelon, raw" time="0.414254" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#255 Maraschino cherries, canned, drained" time="0.446710" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#256 Pineapple, canned, juice pack, drained" time="0.426333" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#257 Apricots, canned, heavy syrup, drained" time="0.434170" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#258 Cherries, sour, canned, water pack, drained" time="0.418998" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#259 Cherries, sweet, canned, pitted, heavy syrup, drained" time="0.439501" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#260 Apple juice, canned or bottled, unsweetened, with added ascorbic acid" time="0.452844" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#261 Applesauce, canned, unsweetened, with added ascorbic acid" time="0.420552" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#262 Applesauce, canned, sweetened, with salt" time="0.421890" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#263 Grapefruit juice, pink, raw" time="0.398646" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#264 Apple juice, frozen concentrate, unsweetened, diluted with 3 volume water, with added ascorbic acid" time="0.414043" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#265 Pears, raw, bartlett (Includes foods for USDA's Food Distribution Program)" time="0.395037" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#266 Pears, raw, red anjou" time="0.392553" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#267 Pears, raw, bosc (Includes foods for USDA's Food Distribution Program)" time="0.408215" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#268 Pears, raw, green anjou (Includes foods for USDA's Food Distribution Program)" time="0.415186" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#269 Prune puree" time="0.389754" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#270 Candied fruit" time="0.392783" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#271 Abiyuch, raw" time="0.405440" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#272 Rowal, raw" time="0.381003" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#273 Guava nectar, canned, with added ascorbic acid" time="0.404117" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#274 Mango nectar, canned" time="0.384325" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#275 Tamarind nectar, canned" time="0.384856" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#276 Pomegranate juice, bottled" time="0.387844" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#277 Nance, canned, syrup, drained" time="0.382641" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#278 Nance, frozen, unsweetened" time="0.386437" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#279 Naranjilla (lulo) pulp, frozen, unsweetened" time="0.399196" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#280 Horned melon (Kiwano)" time="0.397517" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#281 Orange Pineapple Juice Blend" time="0.524301" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#282 Apples, raw, fuji, with skin (Includes foods for USDA's Food Distribution Program)" time="0.433193" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#283 Orange juice, chilled, includes from concentrate, with added calcium and vitamins A, D, E" time="0.565272" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#284 Fruit juice smoothie, NAKED JUICE, MIGHTY MANGO" time="0.579821" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#285 Fruit juice smoothie, NAKED JUICE, GREEN MACHINE" time="1.467908" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#286 Fruit juice smoothie, BOLTHOUSE FARMS, BERRY BOOST" time="0.768793" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#287 Fruit juice smoothie, BOLTHOUSE FARMS, GREEN GOODNESS" time="0.564952" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#288 Fruit juice smoothie, BOLTHOUSE FARMS, strawberry banana" time="0.467266" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#289 Apple juice, canned or bottled, unsweetened, with added ascorbic acid, calcium, and potassium" time="0.527148" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#290 Lemon juice from concentrate, bottled, CONCORD" time="0.491546" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#291 Lemon juice from concentrate, bottled, REAL LEMON" time="0.622615" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#292 Cranberry sauce, whole, canned, OCEAN SPRAY" time="0.714334" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#293 Cranberry sauce, jellied, canned, OCEAN SPRAY" time="0.478904" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#294 Ruby Red grapefruit juice blend (grapefruit, grape, apple), OCEAN SPRAY, bottled, with added vitamin C" time="0.835596" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#295 Baobab powder" time="0.417995" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#296 Cherry juice, tart" time="0.385480" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#297 Raspberries, puree, seedless" time="0.446141" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#298 Raspberries, puree, with seeds" time="0.475726" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#299 Pork, fresh, composite of trimmed leg, loin, shoulder, and spareribs, (includes cuts to be cured), separable lean and fat, raw" time="0.487118" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+		<testcase name="#300 Pork, fresh, backfat, raw" time="0.484998" classname="test" file="D:\Nutryza\tests\selenium\food-catalogue.test.js"/>
+	</testsuite>
+	<!-- tests 301 -->
+	<!-- suites 0 -->
+	<!-- pass 301 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 144117.3832 -->
+</testsuites>

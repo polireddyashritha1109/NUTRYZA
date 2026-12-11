@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Nutryza",
+    "slug": "nutryza",
+    "version": "1.0.0",
+    "scheme": "nutryza",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nutryza.app"
+    },
+    "android": {
+      "package": "com.nutryza.app"
+    }
+  }
+}

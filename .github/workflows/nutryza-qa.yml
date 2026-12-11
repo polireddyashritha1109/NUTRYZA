@@ -1,0 +1,419 @@
+name: Nutryza QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: k6 workload profile
+        type: choice
+        required: true
+        default: load
+        options:
+          - smoke
+          - load
+          - stress
+          - spike
+          - endurance
+      p95_target_ms:
+        description: Configurable P95 response-time target in milliseconds
+        type: string
+        required: true
+        default: "500"
+      failure_rate_target:
+        description: Configurable maximum HTTP failure rate (ratio)
+        type: string
+        required: true
+        default: "0.01"
+  schedule:
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nutryza-qa-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  selenium:
+    name: Selenium Web Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-qa.txt
+      - uses: supabase/setup-cli@v3.2.0
+        with:
+          version: 2.67.0
+      - name: Install dependencies
+        run: |
+          npm ci
+          python -m pip install -r requirements-qa.txt
+      - name: Start isolated Supabase and create test account
+        shell: bash
+        run: |
+          if ! supabase start > "$RUNNER_TEMP/supabase-start.log" 2>&1; then
+            echo "Isolated Supabase startup failed; generated local credentials are withheld from logs."
+            exit 1
+          fi
+          supabase db reset
+          eval "$(supabase status -o env)"
+          echo "::add-mask::$SERVICE_ROLE_KEY"
+          {
+            echo "SUPABASE_URL=$API_URL"
+            echo "SUPABASE_ANON_KEY=$ANON_KEY"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+            echo "SUPABASE_TEST_EMAIL=qa-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}@example.invalid"
+            echo "SUPABASE_TEST_PASSWORD=LocalTest123!"
+          } >> "$GITHUB_ENV"
+      - name: Create isolated QA user
+        run: python scripts/create_qa_supabase_user.py
+      - name: Clear local service-role key from later steps
+        run: echo "SUPABASE_SERVICE_ROLE_KEY=" >> "$GITHUB_ENV"
+      - name: Run Selenium tests
+        id: selenium-tests
+        env:
+          QA_ARTIFACT_DIR: artifacts/qa/selenium
+        run: |
+          mkdir -p artifacts/qa/selenium
+          python -m pytest -vv tests/automation/test_selenium_web.py \
+            --timeout=120 \
+            --junitxml=artifacts/qa/selenium/junit.xml
+      - name: Generate workbook, graphs, and job summary
+        if: always()
+        env:
+          QA_ENVIRONMENT: ubuntu-latest / headless Chrome / isolated Supabase
+          QA_BROWSER: Headless Chrome (Selenium Manager)
+        run: |
+          if [ -f artifacts/qa/selenium/junit.xml ]; then
+            python scripts/qa_reports.py selenium --junit artifacts/qa/selenium/junit.xml --output-dir artifacts/qa/selenium
+          else
+            python scripts/qa_reports.py selenium --output-dir artifacts/qa/selenium --status BLOCKED --blocker "Selenium tests did not produce JUnit results; inspect the job logs."
+          fi
+          cat artifacts/qa/selenium/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: selenium-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/qa/selenium/
+          if-no-files-found: warn
+          retention-days: 14
+
+  appium:
+    name: Appium Android Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-qa.txt
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: supabase/setup-cli@v3.2.0
+        with:
+          version: 2.67.0
+      - name: Install dependencies
+        run: |
+          npm ci
+          python -m pip install -r requirements-qa.txt
+      - name: Start isolated Supabase and create test account
+        shell: bash
+        run: |
+          if ! supabase start > "$RUNNER_TEMP/supabase-start.log" 2>&1; then
+            echo "Isolated Supabase startup failed; generated local credentials are withheld from logs."
+            exit 1
+          fi
+          supabase db reset
+          eval "$(supabase status -o env)"
+          echo "::add-mask::$SERVICE_ROLE_KEY"
+          {
+            echo "SUPABASE_URL=$API_URL"
+            echo "SUPABASE_ANON_KEY=$ANON_KEY"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+            echo "SUPABASE_TEST_EMAIL=qa-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}@example.invalid"
+            echo "SUPABASE_TEST_PASSWORD=LocalTest123!"
+          } >> "$GITHUB_ENV"
+      - name: Create isolated QA user
+        run: python scripts/create_qa_supabase_user.py
+      - name: Clear local service-role key from later steps
+        run: echo "SUPABASE_SERVICE_ROLE_KEY=" >> "$GITHUB_ENV"
+      - name: Enable KVM group permissions
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Build, install, and test on Android emulator
+        id: appium-tests
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          ram-size: 4096M
+          heap-size: 576M
+          emulator-options: -no-window -no-audio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: bash scripts/android-ci.sh
+      - name: Generate workbook, graphs, and job summary
+        if: always()
+        env:
+          QA_ENVIRONMENT: ubuntu-latest / Android API 35 / isolated Supabase
+          QA_DEVICE: Pixel 2 Android emulator
+          ANDROID_API_LEVEL: "35"
+        run: |
+          if [ -f artifacts/qa/appium/junit.xml ]; then
+            python scripts/qa_reports.py appium --junit artifacts/qa/appium/junit.xml --output-dir artifacts/qa/appium
+          else
+            python scripts/qa_reports.py appium --output-dir artifacts/qa/appium --status BLOCKED --blocker "Android emulator or Appium setup failed before JUnit results were produced."
+          fi
+          cat artifacts/qa/appium/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: appium-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/qa/appium/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Propagate emulator or test failure
+        if: always() && steps.appium-tests.outcome == 'failure'
+        run: exit 1
+
+  devsecops:
+    name: DevSecOps and Security Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-qa.txt
+      - uses: actions/setup-go@v7.1.0
+        with:
+          go-version: "1.23.8"
+          cache: false
+      - uses: supabase/setup-cli@v3.2.0
+        with:
+          version: 2.67.0
+      - name: Install dependencies
+        run: |
+          mkdir -p artifacts/qa/devsecops
+          npm ci
+          python -m pip install -r requirements-qa.txt "setuptools<81" bandit==1.8.6 pip-audit==2.9.0 semgrep==1.123.0
+      - name: Verify QA report parsing and secret redaction
+        run: python -m pytest -q tests/test_qa_reports.py
+      - name: Run Semgrep static analysis
+        continue-on-error: true
+        run: semgrep scan --metrics=off --config p/security-audit --json --output artifacts/qa/devsecops/semgrep.json .
+      - name: Run Bandit Python analysis
+        continue-on-error: true
+        run: python -m bandit -r scripts tests/automation --exclude tests/automation/conftest.py --skip B101 -f json -o artifacts/qa/devsecops/bandit.json
+      - name: Audit npm dependencies
+        continue-on-error: true
+        run: npm audit --json > artifacts/qa/devsecops/npm-audit.json
+      - name: Audit Python dependencies
+        continue-on-error: true
+        run: python -m pip_audit --requirement requirements-qa.txt --format json --output artifacts/qa/devsecops/pip-audit.json
+      - name: Scan dependency lockfiles with OSV Scanner
+        continue-on-error: true
+        run: |
+          osv_exit=0
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -v "$GITHUB_WORKSPACE:/src:ro" \
+            -v "$GITHUB_WORKSPACE/artifacts/qa/devsecops:/output:rw" \
+            ghcr.io/google/osv-scanner:v2.7.1 \
+            scan source -r /src --format json --output-file /output/osv.json || osv_exit=$?
+          test -s artifacts/qa/devsecops/osv.json
+          if [ "$osv_exit" -gt 1 ]; then exit "$osv_exit"; fi
+          if [ "$osv_exit" -eq 1 ]; then echo "::warning::OSV reported dependency findings; see the security report."; fi
+      - name: Install Gitleaks
+        run: go install github.com/zricethezav/gitleaks/v8@v8.24.3
+      - name: Scan tracked files and history for secrets
+        continue-on-error: true
+        run: |
+          "$(go env GOPATH)/bin/gitleaks" detect --source . --redact=100 \
+            --report-format json --report-path artifacts/qa/devsecops/gitleaks.json
+      - name: Start isolated database and run RLS tests
+        continue-on-error: true
+        run: |
+          if supabase start > /dev/null 2>&1 && supabase db reset > /dev/null 2>&1; then
+            if supabase test db >> artifacts/qa/devsecops/supabase-rls.txt 2>&1; then
+              echo "QA_COMMAND_STATUS=PASS" >> artifacts/qa/devsecops/supabase-rls.txt
+            else
+              echo "QA_COMMAND_STATUS=FAIL" >> artifacts/qa/devsecops/supabase-rls.txt
+            fi
+          else
+            echo "QA_COMMAND_STATUS=NOT RUN" >> artifacts/qa/devsecops/supabase-rls.txt
+          fi
+      - name: Check mobile permissions, storage, and network settings
+        continue-on-error: true
+        run: |
+          cd apps/mobile
+          npx expo prebuild --platform android --no-install --non-interactive
+          cd "$GITHUB_WORKSPACE"
+          python scripts/mobile_security.py
+      - name: Scan local web app with OWASP ZAP baseline
+        continue-on-error: true
+        run: |
+          export VITE_SUPABASE_URL=http://127.0.0.1:54321
+          export VITE_SUPABASE_PUBLISHABLE_KEY=local-scan
+          npm run build
+          npm -w @nutryza/web run preview -- --host 127.0.0.1 --port 4173 > /tmp/nutryza-zap-web.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:4173 > /dev/null; then break; fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:4173 > /dev/null
+          mkdir -p artifacts/qa/devsecops/zap-work
+          cp scripts/zap-baseline.conf artifacts/qa/devsecops/zap-work/rules.conf
+          sudo chown 1000:1000 artifacts/qa/devsecops/zap-work
+          docker run --rm --network host \
+            -v "$GITHUB_WORKSPACE/artifacts/qa/devsecops/zap-work:/zap/wrk:rw" \
+            ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t http://127.0.0.1:4173 -m 3 -c rules.conf -J zap.json || zap_exit=$?
+          cp artifacts/qa/devsecops/zap-work/zap.json artifacts/qa/devsecops/zap.json
+          case "${zap_exit:-0}" in
+            0) ;;
+            2) echo "::warning::ZAP reported baseline warnings; see the security report." ;;
+            *) exit "$zap_exit" ;;
+          esac
+      - name: Generate individual security workbook, graphs, and summary
+        if: always()
+        env:
+          QA_ENVIRONMENT: ubuntu-latest / isolated source and database scans
+        run: |
+          set +e
+          python scripts/qa_reports.py devsecops --output-dir artifacts/qa/devsecops
+          report_exit=$?
+          cat artifacts/qa/devsecops/summary.md >> "$GITHUB_STEP_SUMMARY"
+          set -e
+          if grep -q -- "- \*\*Overall:\*\* FAIL" artifacts/qa/devsecops/summary.md; then
+            exit 1
+          fi
+          exit "$report_exit"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: devsecops-security-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/qa/devsecops/
+          if-no-files-found: warn
+          retention-days: 30
+
+  performance:
+    name: Performance and Load Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-qa.txt
+      - uses: supabase/setup-cli@v3.2.0
+        with:
+          version: 2.67.0
+      - name: Install report dependencies
+        run: |
+          python -m pip install -r requirements-qa.txt
+          mkdir -p artifacts/qa/performance
+      - name: Start isolated Supabase and create test account
+        shell: bash
+        run: |
+          if ! supabase start > "$RUNNER_TEMP/supabase-start.log" 2>&1; then
+            echo "Isolated Supabase startup failed; generated local credentials are withheld from logs."
+            exit 1
+          fi
+          supabase db reset
+          eval "$(supabase status -o env)"
+          echo "::add-mask::$SERVICE_ROLE_KEY"
+          {
+            echo "SUPABASE_URL=$API_URL"
+            echo "SUPABASE_ANON_KEY=$ANON_KEY"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+            echo "SUPABASE_TEST_EMAIL=qa-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}@example.invalid"
+            echo "SUPABASE_TEST_PASSWORD=LocalTest123!"
+          } >> "$GITHUB_ENV"
+      - name: Create isolated QA user
+        run: python scripts/create_qa_supabase_user.py
+      - name: Clear local service-role key from later steps
+        run: echo "SUPABASE_SERVICE_ROLE_KEY=" >> "$GITHUB_ENV"
+      - name: Run read-only k6 profile
+        id: k6
+        env:
+          K6_PROFILE: ${{ inputs.profile || 'smoke' }}
+          K6_P95_TARGET_MS: ${{ inputs.p95_target_ms || '500' }}
+          K6_FAILURE_RATE_TARGET: ${{ inputs.failure_rate_target || '0.01' }}
+        run: |
+          export K6_SUPABASE_URL="$SUPABASE_URL"
+          export K6_SUPABASE_PUBLISHABLE_KEY="$SUPABASE_ANON_KEY"
+          export K6_TEST_EMAIL="$SUPABASE_TEST_EMAIL"
+          export K6_TEST_PASSWORD="$SUPABASE_TEST_PASSWORD"
+          docker run --rm --network host --user "$(id -u):$(id -g)" \
+            -v "$GITHUB_WORKSPACE:/work:rw" \
+            -e K6_SUPABASE_URL \
+            -e K6_SUPABASE_PUBLISHABLE_KEY \
+            -e K6_TEST_EMAIL \
+            -e K6_TEST_PASSWORD \
+            -e K6_PROFILE \
+            -e K6_P95_TARGET_MS \
+            -e K6_FAILURE_RATE_TARGET \
+            grafana/k6:0.54.0 run \
+            --summary-export=/work/artifacts/qa/performance/k6-summary.json \
+            --out json=/work/artifacts/qa/performance/k6-output.json \
+            /work/tests/load/account-sync.k6.js
+      - name: Generate individual performance workbook, graphs, and summary
+        if: always()
+        env:
+          QA_ENVIRONMENT: ubuntu-latest / isolated local Supabase / read-only API workload
+          K6_PROFILE: ${{ inputs.profile || 'smoke' }}
+          K6_P95_TARGET_MS: ${{ inputs.p95_target_ms || '500' }}
+          K6_FAILURE_RATE_TARGET: ${{ inputs.failure_rate_target || '0.01' }}
+        run: |
+          if [ -f artifacts/qa/performance/k6-summary.json ]; then
+            python scripts/qa_reports.py performance \
+              --k6-summary artifacts/qa/performance/k6-summary.json \
+              --k6-output artifacts/qa/performance/k6-output.json \
+              --output-dir artifacts/qa/performance
+          else
+            python scripts/qa_reports.py performance --output-dir artifacts/qa/performance --status BLOCKED --blocker "k6 did not produce a summary; inspect the performance step logs."
+          fi
+          cat artifacts/qa/performance/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: performance-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/qa/performance/
+          if-no-files-found: warn
+          retention-days: 30
