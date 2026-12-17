@@ -4,12 +4,11 @@ mkdir -p artifacts/qa/appium
 export EXPO_PUBLIC_SUPABASE_URL="$SUPABASE_URL"
 adb reverse tcp:54321 tcp:54321
 export EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$SUPABASE_ANON_KEY"
-cd apps/mobile
-npx expo prebuild --platform android --no-install --non-interactive
-cd android
-./gradlew assembleDebug
-cd "$GITHUB_WORKSPACE"
 APK="$GITHUB_WORKSPACE/apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk"
+if [[ ! -f "$APK" ]]; then
+  (cd apps/mobile && npx expo prebuild --platform android --no-install --non-interactive &&
+    cd android && ./gradlew :app:assembleDebug -PreactNativeArchitectures=x86_64)
+fi
 adb install -r "$APK"
 adb shell pm path com.nutryza.app
 adb reverse tcp:8081 tcp:8081
@@ -41,7 +40,11 @@ export QA_ARTIFACT_DIR=artifacts/qa/appium
 adb shell settings put secure autofill_service null || true
 adb shell settings put secure show_ime_with_hard_keyboard 0 || true
 adb shell ime disable com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME || true
-python -m pytest -vv tests/automation/test_appium_mobile.py \
+selection=()
+if [[ "${ANDROID_SHARD_INDEX:-0}" != 0 ]]; then
+  selection=(-k test_catalogue_search_detail_and_nutrition_value)
+fi
+python -m pytest "${selection[@]}" -vv tests/automation/test_appium_mobile.py \
   --tb=short --timeout=120 \
   --junitxml=artifacts/qa/appium/junit.xml || {
     adb logcat -d -t 1000 ReactNativeJS:V AndroidRuntime:E *:S > artifacts/qa/appium/android-crash-log.txt

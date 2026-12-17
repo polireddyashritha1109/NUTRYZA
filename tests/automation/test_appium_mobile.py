@@ -1,3 +1,5 @@
+import os
+
 import pytest
 from appium.webdriver.common.appiumby import AppiumBy
 from selenium.webdriver.support import expected_conditions as EC
@@ -15,7 +17,11 @@ def number_text(value):
     return f"{value:,.1f}".rstrip("0").rstrip(".")
 
 
-@pytest.mark.parametrize("food", APPIUM_FOODS, ids=lambda food: food["id"])
+SHARD_INDEX = int(os.environ.get("ANDROID_SHARD_INDEX", "0"))
+SHARD_COUNT = int(os.environ.get("ANDROID_SHARD_COUNT", "1"))
+
+
+@pytest.mark.parametrize("food", APPIUM_FOODS[SHARD_INDEX::SHARD_COUNT], ids=lambda food: food["id"])
 def test_catalogue_search_detail_and_nutrition_value(authenticated_mobile_driver, food):
     driver = authenticated_mobile_driver
     page = NutryzaMobilePage(driver)

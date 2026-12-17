@@ -121,7 +121,7 @@ def authenticated_mobile_driver(mobile_driver):
     if not email or not password:
         pytest.skip("[BLOCKED] Dedicated Supabase test-account credentials are unavailable.")
     from appium.webdriver.common.appiumby import AppiumBy
-    from selenium.common.exceptions import WebDriverException
+    from selenium.common.exceptions import StaleElementReferenceException, WebDriverException
     from selenium.webdriver.support import expected_conditions as EC
     from selenium.webdriver.support.ui import WebDriverWait
 
@@ -160,7 +160,11 @@ def authenticated_mobile_driver(mobile_driver):
             break
         messages = driver.find_elements(AppiumBy.ACCESSIBILITY_ID, "account-message")
         if messages:
-            msg = messages[0].text.strip()
+            try:
+                msg = messages[0].text.strip()
+            except StaleElementReferenceException:
+                # Successful navigation unmounts the sign-in screen.
+                continue
             if msg and "Signed in" not in msg:
                 raise RuntimeError(f"Mobile sign-in failed: {msg}")
         if time.monotonic() >= next_retry:

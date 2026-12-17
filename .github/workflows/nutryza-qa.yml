@@ -111,7 +111,14 @@ jobs:
           retention-days: 14
 
   appium:
-    name: Appium Android Tests
+    name: Appium Android shard ${{ matrix.shard }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      ANDROID_SHARD_INDEX: ${{ matrix.shard }}
+      ANDROID_SHARD_COUNT: 4
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -162,6 +169,11 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      - name: Cache native emulator APK
+        uses: actions/cache@v6.1.0
+        with:
+          path: apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          key: emulator-api35-x64-v1-${{ hashFiles('package-lock.json', '**/package.json', 'apps/mobile/app.json', 'apps/mobile/app.config.*', 'apps/mobile/plugins/**', 'apps/mobile/android/**', 'scripts/android-ci.sh') }}
       - name: Build, install, and test on Android emulator
         id: appium-tests
         continue-on-error: true
@@ -176,6 +188,48 @@ jobs:
           emulator-options: -no-window -no-audio -no-boot-anim -camera-back none
           disable-animations: true
           script: bash scripts/android-ci.sh
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: android-shard-${{ matrix.shard }}
+          path: artifacts/qa/appium/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Propagate emulator or test failure
+        if: always() && steps.appium-tests.outcome == 'failure'
+        run: exit 1
+
+  appium-report:
+    name: Appium Android Tests
+    needs: appium
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-qa.txt
+      - run: python -m pip install -r requirements-qa.txt
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: android-shard-*
+          path: artifacts/qa/appium
+      - name: Combine Android results and check coverage
+        shell: python
+        run: |
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          directory = Path("artifacts/qa/appium")
+          combined = ET.Element("testsuites")
+          for shard in range(4):
+              report = directory / f"android-shard-{shard}" / "junit.xml"
+              combined.extend(ET.parse(report).getroot().findall("testsuite"))
+          ET.ElementTree(combined).write(directory / "junit.xml", encoding="utf-8")
+          cases = combined.findall(".//testcase")
+          assert len(cases) == len({case.get("name") for case in cases}) == 304
+          assert all(case.find("skipped") is None for case in cases)
       - name: Generate workbook, graphs, and job summary
         if: always()
         env:
@@ -194,11 +248,9 @@ jobs:
         with:
           name: appium-qa-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/qa/appium/
-          if-no-files-found: warn
-          retention-days: 14
-      - name: Propagate emulator or test failure
-        if: always() && steps.appium-tests.outcome == 'failure'
+      - if: always() && needs.appium.result != 'success'
         run: exit 1
+
 
   devsecops:
     name: DevSecOps and Security Tests
